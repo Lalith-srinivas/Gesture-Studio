@@ -269,6 +269,237 @@ const ROUTE_CONTENTS = {
         </p>
       </div>
     </main>
+  `,
+  '/fruit-ninja': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#FECDD3;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">WEBCAM MOTION GAME</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Fruit Slash (Arcade Blade)</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          Fruit Slash is an in-browser motion slicing game powered by webcam computer vision. Swipe your index finger across airborne watermelons, oranges, pineapples, and strawberries while dodging explosive bombs in thin air!
+        </p>
+      </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">How to Play With Hand Gestures</h2>
+        <ul style="padding-left:20px;margin-bottom:14px;color:#3f3f46;">
+          <li><strong>Point & Swipe:</strong> Point your index finger toward your camera and make quick slashing motions through airborne fruits.</li>
+          <li><strong>Combos:</strong> Slice 3 or more fruits in a single rapid motion to score combo bonus points and trigger visual multipliers.</li>
+          <li><strong>Avoid Bombs:</strong> Slicing a bomb triggers 3 seconds of slow-motion. Slicing 3 bombs results in an instant game over.</li>
+          <li><strong>Lives:</strong> You have 10 lives. Each missed fruit that falls off the bottom costs 1 life.</li>
+        </ul>
+        <p style="font-size:14px;color:#71717a;margin:0;">
+          Explore other games on Gesture Studio: <a href="/hill-climb" style="color:#000;font-weight:700;">Crazy Road</a>, <a href="/space-shooter" style="color:#000;font-weight:700;">Space Shooter</a>, or read our <a href="/about" style="color:#000;font-weight:700;">About Page</a>.
+        </p>
+      </article>
+    </main>
+  `,
+  '/hill-climb': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#FEF08A;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">GESTURE RACING</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Crazy Road - Highway Traffic Dodge</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          Crazy Road is a high-speed motion driving game where your webcam tracks your hand to steer through dense highway traffic. Weave across 3 lanes, gather energy batteries, and trigger nitro speed boosts!
+        </p>
+      </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">Controls & Gameplay</h2>
+        <ul style="padding-left:20px;margin-bottom:14px;color:#3f3f46;">
+          <li><strong>Steering:</strong> Shift your hand left or right horizontally across your camera field of view to switch lanes.</li>
+          <li><strong>Nitro Boost:</strong> Close your hand into a fist or double-pinch to unleash high-speed nitro bursts.</li>
+          <li><strong>1v1 Multiplayer:</strong> Challenge rivals to real-time drag races with live synchronization.</li>
+        </ul>
+      </article>
+    </main>
+  `,
+  '/space-shooter': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#DDD6FE;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">SPACE ARCADE</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Space Shooter - Galactic Hand Defender</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          Pilot an interstellar starfighter using computer vision motion tracking. Aim your ship using your fingertip, unleash auto-lasers, and charge screen-clearing EMP shockwaves using pinch gestures.
+        </p>
+      </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">Tactical Controls</h2>
+        <ul style="padding-left:20px;margin-bottom:14px;color:#3f3f46;">
+          <li><strong>Steering:</strong> Point your index finger to glide your starship across the screen.</li>
+          <li><strong>EMP Shockwave:</strong> Pinch index finger and thumb together to detonate all incoming missiles and enemy drones.</li>
+          <li><strong>Powerups:</strong> Collect plasma shields and rapid-fire upgrades dropped by destroyed flagships.</li>
+        </ul>
+      </article>
+    </main>
+  `,
+  '/flappy-bird': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#BBF7D0;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">RETRO ARCADE</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Flappy Wings - Air Tap Flap</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          The classic pipe-dodging retro challenge reimagined for touchless motion control. Pinch your fingers together or tap the air to flap wings, maintain altitude, and clear tight gaps.
+        </p>
+      </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">How to Flap</h2>
+        <p style="font-size:15px;color:#3f3f46;">
+          Pinch your thumb and index finger together to trigger an instant wing flap. Keep a steady rhythm to navigate the pipe passages.
+        </p>
+      </article>
+    </main>
+  `,
+  '/archery': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#FED7AA;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">PRECISION BOW</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Archery Challenge</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          Experience real-time bow drawing physics using hand gestures. Pinch to grasp the bowstring, pull backward to adjust tension, aim at moving circular targets and balloons, and release to fire arrows.
+        </p>
+      </div>
+    </main>
+  `,
+  '/bird-hunter': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#BAE6FD;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">SLINGSHOT HUNT</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Bird Hunter - Slingshot Arcade</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          Pinch to pull back your virtual slingshot rubber band, lead moving bird targets across open skies, and release to score combo trick shots.
+        </p>
+      </div>
+    </main>
+  `,
+  '/stickman-showdown': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#C7D2FE;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">1v1 MULTIPLAYER ARENA</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Stickman Showdown - 1v1 Archery Duel</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          Battle friends or online rivals in real-time 2-player aerial archery duels across floating sky islands using motion gestures.
+        </p>
+      </div>
+    </main>
+  `,
+  '/gesture-academy': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+        <a href="/leaderboard" style="color:#000;text-decoration:none;">Leaderboard</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#E0E7FF;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">INTERACTIVE TRAINING</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Gesture Academy - Master Touchless Controls</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          The official training ground for Gesture Studio. Learn and calibrate hand gestures including pointing, pinching, fists, peace signs, and open palms with real-time AI visual feedback.
+        </p>
+      </div>
+    </main>
+  `,
+  '/leaderboard': `
+    <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;display:flex;justify-content:space-between;align-items:center;">
+      <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:16px;">
+        <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="30" height="30" />
+        <span>← BACK TO HOME</span>
+      </a>
+      <nav style="display:flex;gap:12px;font-weight:700;font-size:13px;">
+        <a href="/about" style="color:#000;text-decoration:none;">About Us</a>
+        <a href="/contact" style="color:#000;text-decoration:none;">Contact</a>
+      </nav>
+    </header>
+    <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
+      <div style="background:#FEF08A;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
+        <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">HALL OF FAME</span>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Gesture Studio Global Leaderboards</h1>
+        <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
+          View high scores and global player rankings across all games. Score points in Fruit Slash, Crazy Road, Space Shooter, and Archery Challenge to climb the tiers!
+        </p>
+      </div>
+    </main>
   `
 };
 
