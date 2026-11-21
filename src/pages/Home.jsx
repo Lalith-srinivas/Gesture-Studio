@@ -184,6 +184,24 @@ export default function Home() {
         {/* Top Actions: Gesture Academy, Leaderboards, Achievements & Profile Dropdown */}
         <div className="flex items-center gap-2 shrink-0 ml-3">
           <Link
+            to="/about"
+            className="hidden xl:flex px-2.5 py-1 bg-[#BAE6FD] hover:bg-sky-300 text-black border-2 border-black font-mono font-black text-xs uppercase items-center gap-1 shadow-neo-sm active:translate-x-0.5 active:translate-y-0.5 transition-transform"
+            title="About Gesture Studio"
+          >
+            <span>ℹ️</span>
+            <span>About</span>
+          </Link>
+
+          <Link
+            to="/contact"
+            className="hidden xl:flex px-2.5 py-1 bg-[#FED7AA] hover:bg-orange-300 text-black border-2 border-black font-mono font-black text-xs uppercase items-center gap-1 shadow-neo-sm active:translate-x-0.5 active:translate-y-0.5 transition-transform"
+            title="Contact & Support"
+          >
+            <span>✉️</span>
+            <span>Contact</span>
+          </Link>
+
+          <Link
             to="/gesture-academy"
             className="hidden md:flex px-2.5 sm:px-3 py-1 bg-[#818CF8] hover:bg-[#6366F1] text-white border-2 border-black font-mono font-black text-xs uppercase items-center gap-1.5 shadow-neo-sm active:translate-x-0.5 active:translate-y-0.5 transition-transform"
           >
@@ -253,6 +271,70 @@ export default function Home() {
           <ProfileDropdown />
         </div>
       </div>
+
+      {/* ── Top Site Navigation Bar (High Visibility for Users, Reviewers & Crawlers) ── */}
+      <nav aria-label="Main Navigation" className="w-full bg-white border-b-3 border-black px-3 sm:px-6 py-2 shadow-neo-xs select-none relative z-20">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a
+              href="#games"
+              className="px-2.5 sm:px-3 py-1 bg-neo-cream hover:bg-yellow-200 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors flex items-center gap-1"
+            >
+              <span>🎮</span>
+              <span>Games</span>
+            </a>
+            <Link
+              to="/about"
+              className="px-2.5 sm:px-3 py-1 bg-[#BAE6FD] hover:bg-sky-300 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors flex items-center gap-1"
+            >
+              <span>ℹ️</span>
+              <span>About Us</span>
+            </Link>
+            <Link
+              to="/contact"
+              className="px-2.5 sm:px-3 py-1 bg-[#FED7AA] hover:bg-orange-300 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors flex items-center gap-1"
+            >
+              <span>✉️</span>
+              <span>Contact Us</span>
+            </Link>
+            <Link
+              to="/gesture-academy"
+              className="px-2.5 sm:px-3 py-1 bg-[#DDD6FE] hover:bg-purple-300 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors flex items-center gap-1"
+            >
+              <span>🎓</span>
+              <span>Academy</span>
+            </Link>
+            <Link
+              to="/leaderboard"
+              className="px-2.5 sm:px-3 py-1 bg-[#FEF08A] hover:bg-yellow-300 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors flex items-center gap-1"
+            >
+              <span>🏆</span>
+              <span>Leaderboard</span>
+            </Link>
+            <Link
+              to="/privacy-policy"
+              className="hidden sm:inline-flex px-2.5 sm:px-3 py-1 bg-white hover:bg-zinc-100 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors items-center gap-1"
+            >
+              <span>🔒</span>
+              <span>Privacy</span>
+            </Link>
+            <Link
+              to="/terms"
+              className="hidden md:inline-flex px-2.5 sm:px-3 py-1 bg-white hover:bg-zinc-100 border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs transition-colors items-center gap-1"
+            >
+              <span>📜</span>
+              <span>Terms</span>
+            </Link>
+          </div>
+
+          <div className="hidden lg:flex items-center gap-2 text-[11px] font-mono font-bold text-zinc-600 shrink-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Real-time On-Device AI</span>
+            <span>·</span>
+            <span>Free Webcam Arcade</span>
+          </div>
+        </div>
+      </nav>
 
       {/* ── Main Container ────────────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex-1 flex flex-col items-center pb-28 md:pb-12 overflow-x-hidden">

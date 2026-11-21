@@ -203,7 +203,211 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Semantic Static Fallback for Search Engines & Review Crawlers (React hydrates over this) -->
+      <header style="background:#FFE600;padding:16px 24px;border-bottom:3px solid #000;font-family:sans-serif;">
+        <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#000;font-weight:900;font-size:20px;">
+            <img src="/gesturestudio.png" alt="Gesture Studio Logo" width="36" height="36" style="display:inline-block;" />
+            <span>GESTURE STUDIO</span>
+          </a>
+          <nav aria-label="Main Navigation" style="display:flex;flex-wrap:wrap;gap:12px;font-weight:700;font-size:14px;">
+            <a href="#games" style="color:#000;text-decoration:none;padding:6px 12px;background:#FFFDF5;border:2px solid #000;">🎮 Games</a>
+            <a href="/about" style="color:#000;text-decoration:none;padding:6px 12px;background:#BAE6FD;border:2px solid #000;">ℹ️ About Us</a>
+            <a href="/contact" style="color:#000;text-decoration:none;padding:6px 12px;background:#FED7AA;border:2px solid #000;">✉️ Contact Us</a>
+            <a href="/gesture-academy" style="color:#000;text-decoration:none;padding:6px 12px;background:#DDD6FE;border:2px solid #000;">🎓 Academy</a>
+            <a href="/leaderboard" style="color:#000;text-decoration:none;padding:6px 12px;background:#FEF08A;border:2px solid #000;">🏆 Leaderboard</a>
+            <a href="/privacy-policy" style="color:#000;text-decoration:none;padding:6px 12px;background:#FFF;border:2px solid #000;">🔒 Privacy</a>
+            <a href="/terms" style="color:#000;text-decoration:none;padding:6px 12px;background:#FFF;border:2px solid #000;">📜 Terms</a>
+          </nav>
+        </div>
+      </header>
+
+      <main style="max-width:1100px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.6;">
+        <section style="text-align:center;margin-bottom:48px;">
+          <div style="display:inline-block;padding:6px 14px;background:#FFF;border:2px solid #000;font-weight:800;font-size:12px;margin-bottom:16px;">
+            VISION AI · WEBCAM POWERED ARCADE
+          </div>
+          <h1 style="font-size:42px;font-weight:900;letter-spacing:-1px;margin:0 0 16px 0;text-transform:uppercase;">
+            Gesture Studio - Play Free Hand Gesture Games Online
+          </h1>
+          <p style="font-size:18px;max-width:780px;margin:0 auto 24px auto;color:#3f3f46;">
+            Turn your standard computer webcam or smartphone camera into an interactive motion controller. Play touchless arcade games right in your web browser with zero hardware accessories, downloads, or external drivers required.
+          </p>
+          <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-weight:700;font-size:13px;">
+            <span style="background:#FFF;padding:6px 12px;border:2px solid #000;">📸 100% In-Browser</span>
+            <span style="background:#FFF;padding:6px 12px;border:2px solid #000;">⚡ Real-time MediaPipe AI</span>
+            <span style="background:#FFF;padding:6px 12px;border:2px solid #000;">🔒 On-Device Privacy Guaranteed</span>
+            <span style="background:#FFF;padding:6px 12px;border:2px solid #000;">🚫 Zero Hardware Required</span>
+          </div>
+        </section>
+
+        <section id="games" style="margin-bottom:56px;">
+          <h2 style="font-size:28px;font-weight:900;text-transform:uppercase;border-bottom:3px solid #000;padding-bottom:12px;margin-bottom:28px;">
+            Popular Hand Gesture Games Available to Play
+          </h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:20px;">
+            <article style="background:#FECDD3;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🍉</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Fruit Slash (Arcade Blade)</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Slice juicy airborne fruits in real time with finger swipes. Avoid explosive bombs, trigger slow-motion combos, or duel rivals in live 1v1 multiplayer coin matches!
+              </p>
+              <a href="/fruit-ninja" style="display:inline-block;padding:10px 18px;background:#E11D48;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Fruit Slash →</a>
+            </article>
+
+            <article style="background:#FEF08A;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🏎️</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Crazy Road</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Navigate lanes and dodge highway traffic using intuitive hand gestures. Build up charge to unleash nitro boosts or race opponents in real-time 1v1 drag duels!
+              </p>
+              <a href="/hill-climb" style="display:inline-block;padding:10px 18px;background:#CA8A04;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Crazy Road →</a>
+            </article>
+
+            <article style="background:#DDD6FE;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🚀</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Space Shooter</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Survive relentless waves of galactic invaders! Steer your starship with your index finger, charge and detonate EMP blasts with pinch gestures, and conquer high scores.
+              </p>
+              <a href="/space-shooter" style="display:inline-block;padding:10px 18px;background:#7C3AED;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Space Shooter →</a>
+            </article>
+
+            <article style="background:#BBF7D0;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🐦</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Flappy Wings</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Flap through pipe obstacles using pinch gestures or air taps. Test your precision and rhythm to climb the global high-score leaderboards.
+              </p>
+              <a href="/flappy-bird" style="display:inline-block;padding:10px 18px;background:#16A34A;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Flappy Wings →</a>
+            </article>
+
+            <article style="background:#FED7AA;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🏹</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Archery Challenge</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Draw back your bowstring with natural pinch gestures, aim with precision, and strike moving targets, balloons, and dynamic powerup bubbles in mid-air.
+              </p>
+              <a href="/archery" style="display:inline-block;padding:10px 18px;background:#EA580C;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Archery Challenge →</a>
+            </article>
+
+            <article style="background:#BAE6FD;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🦅</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Bird Hunter</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Pull back your virtual slingshot with pinch gestures, track unpredictable birds across the sky, and release to score combo trick shots.
+              </p>
+              <a href="/bird-hunter" style="display:inline-block;padding:10px 18px;background:#0284C7;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Bird Hunter →</a>
+            </article>
+
+            <article style="background:#C7D2FE;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">⚔️</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Stickman Showdown</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Real-time 1v1 multiplayer archery showdown across floating sky islands. Compete against friends or random players online using motion gestures!
+              </p>
+              <a href="/stickman-showdown" style="display:inline-block;padding:10px 18px;background:#4F46E5;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Play Stickman Showdown →</a>
+            </article>
+
+            <article style="background:#E0E7FF;border:3px solid #000;padding:24px;">
+              <span style="font-size:32px;display:block;margin-bottom:8px;">🎓</span>
+              <h3 style="font-size:22px;font-weight:800;margin:0 0 8px 0;text-transform:uppercase;">Gesture Academy</h3>
+              <p style="font-size:14px;color:#27272a;margin-bottom:16px;">
+                Interactive training modules designed to teach and calibrate hand gesture controls. Master pointing, pinching, fists, and peace signs before entering competitive lobbies.
+              </p>
+              <a href="/gesture-academy" style="display:inline-block;padding:10px 18px;background:#6366F1;color:#FFF;text-decoration:none;font-weight:800;border:2px solid #000;text-transform:uppercase;font-size:13px;">Enter Academy →</a>
+            </article>
+          </div>
+        </section>
+
+        <section style="background:#FFF;border:3px solid #000;padding:32px;margin-bottom:48px;">
+          <h2 style="font-size:26px;font-weight:900;text-transform:uppercase;margin:0 0 16px 0;">
+            How Vision AI & Hand Tracking Works in Your Browser
+          </h2>
+          <p style="font-size:15px;color:#3f3f46;margin-bottom:20px;">
+            Gesture Studio leverages cutting-edge web technologies to deliver instantaneous motion gaming without installing any native applications or software plugins:
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px;">
+            <div style="background:#FEF08A;border:2px solid #000;padding:18px;">
+              <h3 style="font-size:18px;font-weight:800;margin:0 0 8px 0;">⚡ Sub-16ms Real-Time Latency</h3>
+              <p style="font-size:13px;color:#18181b;margin:0;">
+                By combining WebAssembly (WASM) and WebGL hardware shaders, hand landmark inference runs at up to 60 frames per second directly on your device.
+              </p>
+            </div>
+            <div style="background:#86EFAC;border:2px solid #000;padding:18px;">
+              <h3 style="font-size:18px;font-weight:800;margin:0 0 8px 0;">🔒 100% Client-Side Privacy</h3>
+              <p style="font-size:13px;color:#18181b;margin:0;">
+                Webcam video streams are processed exclusively in volatile local memory on your device. Zero camera frames, images, or biometric records are ever uploaded to external servers.
+              </p>
+            </div>
+            <div style="background:#BAE6FD;border:2px solid #000;padding:18px;">
+              <h3 style="font-size:18px;font-weight:800;margin:0 0 8px 0;">🎯 21 3D Coordinate Mapping</h3>
+              <p style="font-size:13px;color:#18181b;margin:0;">
+                Google MediaPipe extracts 21 three-dimensional skeletal coordinates across your fingers and palm, providing fluid and responsive touchless control.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section style="background:#FFF;border:3px solid #000;padding:32px;margin-bottom:48px;">
+          <h2 style="font-size:26px;font-weight:900;text-transform:uppercase;margin:0 0 16px 0;">
+            Frequently Asked Questions
+          </h2>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="border:2px solid #000;padding:16px;background:#FEF08A;">
+              <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;">Do I need specialized VR sensors or hardware controllers?</h3>
+              <p style="font-size:14px;color:#27272a;margin:0;">
+                No. Gesture Studio is 100% web-native. Any standard laptop webcam, USB desktop webcam, or smartphone front camera works instantly in your browser.
+              </p>
+            </div>
+            <div style="border:2px solid #000;padding:16px;background:#FFF;">
+              <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;">Does Gesture Studio record or store my webcam footage?</h3>
+              <p style="font-size:14px;color:#27272a;margin:0;">
+                Never. Video frames are analyzed in real time on your client device using MediaPipe WASM neural networks. No video leaves your browser.
+              </p>
+            </div>
+            <div style="border:2px solid #000;padding:16px;background:#FEF08A;">
+              <h3 style="font-size:16px;font-weight:800;margin:0 0 6px 0;">Is Gesture Studio completely free to play?</h3>
+              <p style="font-size:14px;color:#27272a;margin:0;">
+                Yes! All games, multiplayer lobbies, and progression systems are free to play. We sustain platform operations through non-intrusive banner advertising.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section style="background:#FFFDF5;border:3px solid #000;padding:32px;margin-bottom:48px;">
+          <h2 style="font-size:24px;font-weight:900;text-transform:uppercase;margin:0 0 12px 0;">
+            About Gesture Studio & Publisher Info
+          </h2>
+          <p style="font-size:14px;color:#3f3f46;line-height:1.7;margin-bottom:12px;">
+            Gesture Studio (<strong>www.gesturestudio.in</strong>) is an open-access web gaming and computer vision research project created and maintained by <strong>Lalith Srinivas</strong>. Our mission is democratizing touchless, motion-based gaming for players worldwide without expensive console hardware.
+          </p>
+          <p style="font-size:14px;color:#3f3f46;line-height:1.7;margin:0;">
+            For business inquiries, developer support, bug reporting, or feedback, contact us directly at <a href="mailto:webryza@gmail.com" style="color:#000;font-weight:800;text-decoration:underline;">webryza@gmail.com</a> or visit our dedicated <a href="/contact" style="color:#000;font-weight:800;text-decoration:underline;">Contact Page</a> and <a href="/about" style="color:#000;font-weight:800;text-decoration:underline;">About Us Page</a>.
+          </p>
+        </section>
+      </main>
+
+      <footer style="background:#FFE600;border-top:3px solid #000;padding:24px 20px;font-family:sans-serif;text-align:center;font-size:13px;font-weight:700;">
+        <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+          <a href="/about" style="color:#000;text-decoration:none;text-transform:uppercase;">About Us</a>
+          <span>•</span>
+          <a href="/contact" style="color:#000;text-decoration:none;text-transform:uppercase;">Contact & Support</a>
+          <span>•</span>
+          <a href="/gesture-academy" style="color:#000;text-decoration:none;text-transform:uppercase;">Gesture Academy</a>
+          <span>•</span>
+          <a href="/leaderboard" style="color:#000;text-decoration:none;text-transform:uppercase;">Leaderboards</a>
+          <span>•</span>
+          <a href="/privacy-policy" style="color:#000;text-decoration:none;text-transform:uppercase;">Privacy Policy</a>
+          <span>•</span>
+          <a href="/terms" style="color:#000;text-decoration:none;text-transform:uppercase;">Terms of Use</a>
+        </div>
+        <p style="margin:0;color:#27272a;font-size:12px;">
+          © 2026 GESTURE STUDIO · CREATED BY LALITH SRINIVAS · POWERED BY MEDIAPIPE & REACT
+        </p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
