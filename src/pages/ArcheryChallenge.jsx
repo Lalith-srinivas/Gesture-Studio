@@ -7,6 +7,7 @@ import { usePlayer } from '../hooks/usePlayer';
 import PostGameProgression from '../components/PostGameProgression';
 import AdSlot from '../components/ads/AdSlot';
 import { useTrackSoloGame } from '../hooks/useTrackSoloGame';
+import GameManual from '../components/GameManual';
 
 /**
  * ArcheryChallenge.jsx
@@ -994,7 +995,8 @@ export default function ArcheryChallenge() {
   };
 
   return (
-    <div className="relative w-full h-screen h-[100dvh] bg-amber-50 font-sans select-none overflow-hidden flex flex-col">
+    <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 font-sans select-none relative">
+      <div className="relative w-full max-w-5xl h-[75vh] min-h-[520px] max-h-[760px] bg-amber-50 border-4 border-black shadow-neo-2xl overflow-hidden flex flex-col">
       
       {/* Portrait / Rotate Device Prompt with play anyway option */}
       {orientation === 'portrait' && (
@@ -1252,6 +1254,99 @@ export default function ArcheryChallenge() {
           </div>
         </div>
       )}
+      </div>
+
+      {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
+      <GameManual
+        gameId="archery"
+        title="Archery Master"
+        subtitle="Precision Ballistic Target Archery with Tension-Draw Gestures"
+        badge="ARCADE SPORTS"
+        badgeBg="bg-neo-yellow"
+        overview="Step onto the practice range equipped with a high-tension recurve bow. Use webcam pinch gestures to grip the virtual bowstring, align your aiming angle against parabolic gravity, pull back to build elastic potential energy, and release your fingers to loose arrows toward target rings and aerial power-ups. Features 3-strike failure rules, dynamic wind and oscillating target movement milestones, and real-time audio tension synthesis."
+        controls={[
+          {
+            emoji: '🤏',
+            action: 'Grab Bowstring Nock',
+            type: 'Aim Initiation',
+            gesture: '🤏 PINCH (Thumb & Index together)',
+            alternative: 'Mouse Left-Click or Touch Press',
+            detail: 'Grips the virtual nock and enters active aiming mode.',
+          },
+          {
+            emoji: '✋',
+            action: 'Aim Trajectory & Direction',
+            type: 'Trajectory Alignment',
+            gesture: '✋ Move Pinch (Shift hand in 2D space)',
+            alternative: 'Drag pointer across canvas',
+            detail: 'Rotates bow and renders real-time dashed ballistic projection line.',
+          },
+          {
+            emoji: '↩️',
+            action: 'Draw Tension & Power',
+            type: 'Elastic Tension',
+            gesture: '↩️ Pull Back (Increase distance from bow riser)',
+            alternative: 'Drag further backward from bow center',
+            detail: 'Stretches bowstring; tension pitch rises as potential arrow velocity builds.',
+          },
+          {
+            emoji: '🏹',
+            action: 'Loose Arrow (Release Shot)',
+            type: 'Projectile Discharge',
+            gesture: '🏹 Release Pinch (Fingers apart)',
+            alternative: 'Release Mouse button or Touch finger',
+            detail: 'Fires arrow along calculated ballistic trajectory subject to gravity.',
+          },
+          {
+            emoji: '✊',
+            action: 'Cancel Shot Safely',
+            type: 'Aborting Aim',
+            gesture: '✊ Closed Fist while aiming',
+            alternative: 'Release outside play arena',
+            detail: 'Aborts current arrow draw safely without consuming a shot or penalty.',
+          },
+          {
+            emoji: '🤟',
+            action: 'Pause Practice',
+            type: 'Game State',
+            gesture: '🤟 ROCK (Rock / Horns Sign)',
+            alternative: 'Click Pause button',
+            detail: 'Freezes target timers and arrow physics for a tactical break.',
+          },
+        ]}
+        scoring={[
+          { item: 'Bullseye (Red Inner Ring - 25% radius)', points: '100 Points' },
+          { item: 'Inner Ring (Amber Ring - 50% radius)', points: '50 Points' },
+          { item: 'Middle Ring (Blue Ring - 75% radius)', points: '25 Points' },
+          { item: 'Outer Ring (Black Ring - 100% radius)', points: '10 Points' },
+          { item: 'Consecutive Hit Streaks (Combos)', points: 'Multiplies points by active combo counter' },
+        ]}
+        rules={[
+          '3 consecutive missed targets (timer expiring without being struck) triggers an immediate Game Over.',
+          'Arrows are subject to continuous downward gravity (12 px/s²), requiring players to compensate for drop at distance.',
+          'At score 500+, targets begin oscillating vertically, horizontally, or in zig-zags; at 1,000+ score, target speed increases by 40%.',
+        ]}
+        visionAI={{
+          landmarks: 'Landmark 4 (Thumb Tip) and Landmark 8 (Index Tip) for nock grab; Euclidean coordinate delta relative to bow riser for draw tension',
+          distance: '1.5 – 3 feet (45 – 90 cm) centered in front of camera',
+          lighting: 'Bright, even room lighting; ensure clear background distinction',
+          notes: 'Pinch release triggers as soon as the distance between thumb and index finger exceeds 50px.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why did the game end suddenly?',
+            a: 'The game features a strict 3-strike rule: if 3 targets despawn consecutively without being hit, the round ends. Keep an eye on the strikes indicator in the top HUD.',
+          },
+          {
+            q: 'How do I cancel a shot if I miscalculated?',
+            a: 'Form a closed fist (✊) with your aiming hand while still holding tension, and the bowstring will relax safely.',
+          },
+          {
+            q: 'Can I play on a touchscreen device?',
+            a: 'Yes. Touch and drag backward from the bow to aim and pull tension, then release your finger to shoot.',
+          },
+        ]}
+      />
     </div>
   );
 }

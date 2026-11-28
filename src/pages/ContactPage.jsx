@@ -87,7 +87,7 @@ export default function ContactPage() {
       <div ref={topAnchorRef} tabIndex={-1} aria-hidden="true" className="absolute top-0 left-0 w-0 h-0 pointer-events-none opacity-0" />
 
       {/* ── Top Header Navigation ────────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 w-full bg-neo-yellow border-b-3 border-black shadow-neo-sm flex items-center justify-between px-4 py-2.5">
+      <header className="sticky top-0 z-30 w-full bg-neo-yellow border-b-3 border-black shadow-neo-sm flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <Link
           to="/"
           className="flex items-center gap-2 font-mono font-black text-xs uppercase hover:underline transition-transform active:translate-x-0.5 cursor-pointer touch-manipulation"
@@ -96,9 +96,21 @@ export default function ContactPage() {
           <img src="/gesturestudio.png" alt="Gesture Studio Logo" className="w-6 h-6 object-contain" />
           <span>← BACK TO HOME</span>
         </Link>
-        <span className="font-mono font-black text-[11px] sm:text-xs uppercase tracking-wider bg-black text-white px-2.5 py-1 border border-black shadow-neo-xs">
-          SUPPORT DESK
-        </span>
+
+        <div className="flex items-center gap-2 font-mono text-xs font-bold">
+          <Link to="/about" className="px-2.5 py-1 bg-white hover:bg-zinc-100 border-2 border-black uppercase shadow-neo-xs">
+            About Us
+          </Link>
+          <Link to="/contact" className="px-2.5 py-1 bg-black text-white border border-black uppercase shadow-neo-xs">
+            Contact
+          </Link>
+          <Link to="/gesture-academy" className="hidden sm:inline-block px-2.5 py-1 bg-[#DDD6FE] hover:bg-purple-200 border-2 border-black uppercase shadow-neo-xs">
+            Academy
+          </Link>
+          <Link to="/leaderboard" className="hidden sm:inline-block px-2.5 py-1 bg-[#FEF08A] hover:bg-yellow-200 border-2 border-black uppercase shadow-neo-xs">
+            Leaderboard
+          </Link>
+        </div>
       </header>
 
       {/* ── Main Content Container ───────────────────────────────────── */}
@@ -122,7 +134,7 @@ export default function ContactPage() {
             Have a question regarding webcam gesture tracking, want to report a gameplay bug, suggest a new game idea, or discuss business partnerships? We are here to help.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-neo-cream border-2 border-black p-4 text-xs font-mono font-bold">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-neo-cream border-2 border-black p-4 text-xs font-mono font-bold">
             <div>
               <span className="text-zinc-500 uppercase block text-[10px]">Lead Developer:</span>
               <span className="text-black text-sm">Lalith Srinivas</span>
@@ -132,6 +144,10 @@ export default function ContactPage() {
               <a href="mailto:webryza@gmail.com" className="text-black underline text-sm hover:text-blue-700">
                 webryza@gmail.com
               </a>
+            </div>
+            <div>
+              <span className="text-zinc-500 uppercase block text-[10px]">Region &amp; Timezone:</span>
+              <span className="text-black text-sm">India · IST (UTC+5:30)</span>
             </div>
             <div>
               <span className="text-zinc-500 uppercase block text-[10px]">Response Window:</span>

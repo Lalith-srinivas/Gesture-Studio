@@ -35,7 +35,7 @@ export default function AboutPage() {
       <div ref={topAnchorRef} tabIndex={-1} aria-hidden="true" className="absolute top-0 left-0 w-0 h-0 pointer-events-none opacity-0" />
 
       {/* ── Top Header Navigation ────────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 w-full bg-neo-yellow border-b-3 border-black shadow-neo-sm flex items-center justify-between px-4 py-2.5">
+      <header className="sticky top-0 z-30 w-full bg-neo-yellow border-b-3 border-black shadow-neo-sm flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
         <Link
           to="/"
           className="flex items-center gap-2 font-mono font-black text-xs uppercase hover:underline transition-transform active:translate-x-0.5 cursor-pointer touch-manipulation"
@@ -44,9 +44,21 @@ export default function AboutPage() {
           <img src="/gesturestudio.png" alt="Gesture Studio Logo" className="w-6 h-6 object-contain" />
           <span>← BACK TO HOME</span>
         </Link>
-        <span className="font-mono font-black text-[11px] sm:text-xs uppercase tracking-wider bg-black text-white px-2.5 py-1 border border-black shadow-neo-xs">
-          ABOUT PLATFORM
-        </span>
+
+        <div className="flex items-center gap-2 font-mono text-xs font-bold">
+          <Link to="/about" className="px-2.5 py-1 bg-black text-white border border-black uppercase shadow-neo-xs">
+            About Us
+          </Link>
+          <Link to="/contact" className="px-2.5 py-1 bg-white hover:bg-zinc-100 border-2 border-black uppercase shadow-neo-xs">
+            Contact
+          </Link>
+          <Link to="/gesture-academy" className="hidden sm:inline-block px-2.5 py-1 bg-[#DDD6FE] hover:bg-purple-200 border-2 border-black uppercase shadow-neo-xs">
+            Academy
+          </Link>
+          <Link to="/leaderboard" className="hidden sm:inline-block px-2.5 py-1 bg-[#FEF08A] hover:bg-yellow-200 border-2 border-black uppercase shadow-neo-xs">
+            Leaderboard
+          </Link>
+        </div>
       </header>
 
       {/* ── Main Content Container ───────────────────────────────────── */}
@@ -106,8 +118,42 @@ export default function AboutPage() {
               For decades, motion-controlled interactive entertainment was gatekept by expensive console accessories: depth-sensing bars, IR wands, and tethered VR rigs. The core mission of Gesture Studio is democratizing motion gaming: providing high-octane, controller-free entertainment straight in Google Chrome, Microsoft Edge, Mozilla Firefox, and Apple Safari with instant one-click accessibility.
             </p>
             <p className="text-zinc-800 text-sm sm:text-base leading-relaxed">
-              Every title on Gesture Studio is built from the ground up for instantaneous engagement. Players can slice flying fruits with finger strikes, pilot galactic starships through enemy formations, weave through three-lane highway traffic, flap through perilous pipes, and challenge friends to 1v1 aerial archery duels using natural hand gestures.
+              Every title on Gesture Studio is engineered from the ground up for instantaneous engagement across 7 distinct interactive games and our foundational training sandbox:
             </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs font-mono">
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🍉 Fruit Slash</strong>
+                <span className="text-zinc-700">High-speed blade slicing with index finger tracking and slow-motion combos.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🏎️ Crazy Road</strong>
+                <span className="text-zinc-700">3-lane highway reflex steering using discrete finger, palm, and rock signs with nitro boost.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🚀 Space Shooter</strong>
+                <span className="text-zinc-700">Top-down void combat with 2D coordinate steering, auto-plasma fire, and EMP shockwaves.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🐦 Flappy Wings</strong>
+                <span className="text-zinc-700">Physics-driven airborne obstacle traversal with thumb-to-index pinch flap impulses.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🏹 Archery Challenge</strong>
+                <span className="text-zinc-700">Precision recurve target archery with elastic tension draw and ballistic gravity calculations.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🦅 Bird Hunter</strong>
+                <span className="text-zinc-700">Pocket slingshot trajectory hunting with tension pull gestures and multiple ammunition types.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">⚔️ Stickman Showdown</strong>
+                <span className="text-zinc-700">Dual-hand real-time 1v1 multiplayer platform bow combat across floating sky islands.</span>
+              </div>
+              <div className="p-3 bg-neo-cream border border-black">
+                <strong className="text-black uppercase block mb-1">🎓 Gesture Academy</strong>
+                <span className="text-zinc-700">Interactive 7-lesson certification sandbox to calibrate camera lighting and gesture speed.</span>
+              </div>
+            </div>
           </article>
 
           {/* Section 2: Technology Deep Dive */}
@@ -224,11 +270,29 @@ export default function AboutPage() {
               <span className="w-7 h-7 bg-neo-purple border-2 border-black flex items-center justify-center text-sm font-mono font-bold">
                 5
               </span>
-              <span>Leadership &amp; Publisher Contact</span>
+              <span>Creator &amp; Publisher Transparency</span>
             </h2>
             <p className="text-zinc-800 text-sm sm:text-base leading-relaxed">
-              Gesture Studio is independently designed, developed, and maintained by <strong>Lalith Srinivas</strong>, dedicated to building responsive, accessible web gaming applications.
+              Gesture Studio is independently engineered, designed, and actively maintained by <strong>Lalith Srinivas</strong>. As an independent computer vision developer, Lalith created Gesture Studio to demonstrate that modern web browsers, WebAssembly, and machine learning can eliminate hardware barriers and bring immersive touchless gaming to anyone with a standard webcam.
             </p>
+            <div className="bg-neo-cream border-2 border-black p-4 space-y-2 text-xs font-mono">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-black text-black uppercase">Project Lead &amp; Architect:</span>
+                <span className="text-zinc-800 font-bold">Lalith Srinivas</span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-black text-black uppercase">Official Domain:</span>
+                <span className="text-zinc-800 font-bold">https://www.gesturestudio.in</span>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-black text-black uppercase">Direct Support &amp; Inquiries:</span>
+                <a href="mailto:webryza@gmail.com" className="text-blue-700 underline font-bold">webryza@gmail.com</a>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-black text-black uppercase">Technical Core:</span>
+                <span className="text-zinc-800">React 18 · Google MediaPipe · WebAssembly · WebGL · WebSockets</span>
+              </div>
+            </div>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/contact"

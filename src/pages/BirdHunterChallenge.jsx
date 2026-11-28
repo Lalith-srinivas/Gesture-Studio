@@ -7,6 +7,7 @@ import { usePlayer } from '../hooks/usePlayer';
 import PostGameProgression from '../components/PostGameProgression';
 import AdSlot from '../components/ads/AdSlot';
 import { useTrackSoloGame } from '../hooks/useTrackSoloGame';
+import GameManual from '../components/GameManual';
 
 // --- UTILS & CONSTANTS ---
 const BIRD_TYPES = ['NORMAL', 'GOLDEN', 'FAST', 'TINY', 'GIANT', 'GHOST'];
@@ -1228,7 +1229,8 @@ export default function BirdHunterChallenge() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-full h-screen h-[100dvh] bg-sky-200 overflow-hidden font-sans select-none touch-none">
+    <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 font-sans select-none relative">
+      <div ref={containerRef} className="relative w-full max-w-5xl h-[75vh] min-h-[520px] max-h-[760px] bg-sky-200 border-4 border-black shadow-neo-2xl overflow-hidden font-sans select-none touch-none">
       
       {/* Portrait / Rotate Device Prompt */}
       {orientation === 'portrait' && (
@@ -1547,6 +1549,93 @@ export default function BirdHunterChallenge() {
           </div>
         </div>
       )}
+      </div>
+
+      {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
+      <GameManual
+        gameId="bird-hunter"
+        title="Bird Hunter Challenge"
+        subtitle="Elastic Slingshot Trajectory Ballistics with Tension Gestures"
+        badge="ARCADE CHALLENGE"
+        badgeBg="bg-[#bef264]"
+        overview="Equip your pocket elastic slingshot and loose custom ammunition (Stones, Cookies, Tennis Balls, and Energy Spheres) at traversing birds across dynamic flight patterns. Use your webcam to pinch the pouch, pull backward to calculate projectile launch angle and potential energy, and release your fingers to fire. Target birds in the head for bonus points (+50 XP), snatch floating power-up bubbles (Slow Mo, Triple Shot, Explosive Rounds, Double Score), and prevent 3 birds from escaping in a row."
+        controls={[
+          {
+            emoji: '🤏',
+            action: 'Grip Slingshot Pouch',
+            type: 'Ammo Nock',
+            gesture: '🤏 PINCH (Thumb & Index together)',
+            alternative: 'Mouse Left-Click or Touch Press',
+            detail: 'Pockets the selected projectile into the leather pouch and enters tension pull mode.',
+          },
+          {
+            emoji: '↩️',
+            action: 'Stretch Bands & Aim Vector',
+            type: 'Elastic Tension',
+            gesture: '↩️ Pull Back (Move pinch backward from fork)',
+            alternative: 'Drag pointer away from fork center',
+            detail: 'Stretches rubber bands with audio tension feedback and parabolic guide line.',
+          },
+          {
+            emoji: '🏹',
+            action: 'Loose Projectile',
+            type: 'Discharge',
+            gesture: '🏹 Release Pinch (Fingers apart)',
+            alternative: 'Release Mouse button or Touch finger',
+            detail: 'Snaps bands forward, firing ammunition according to projectile mass and physics velocity.',
+          },
+          {
+            emoji: '✊',
+            action: 'Abort Shot Safely',
+            type: 'Cancel Aim',
+            gesture: '✊ Closed Fist while aiming',
+            alternative: 'Cancel pointer drag',
+            detail: 'Returns elastic bands smoothly to resting fork without launching ammunition.',
+          },
+          {
+            emoji: '🤟',
+            action: 'Pause Hunt',
+            type: 'Game State',
+            gesture: '🤟 ROCK (Rock / Horns Sign)',
+            alternative: 'Click Pause / Menu button',
+            detail: 'Pauses active target flight paths and projectile physics.',
+          },
+        ]}
+        scoring={[
+          { item: 'Normal Bird (Green)', points: '50 Points (+50 Headshot bonus)' },
+          { item: 'Fast Bird (Blue)', points: '100 Points (+50 Headshot bonus)' },
+          { item: 'Ghost Bird (Stone Gray)', points: '120 Points (+50 Headshot bonus)' },
+          { item: 'Tiny Bird (Pink)', points: '150 Points (+50 Headshot bonus)' },
+          { item: 'Giant Bird (Red - Multi-hit)', points: '200 Points (+50 Headshot bonus)' },
+          { item: 'Golden Bird (Gold)', points: '250 Points (+50 Headshot bonus)' },
+          { item: 'Consecutive Hit Streaks (Combos)', points: 'Increases point multiplier with every bird felled' },
+        ]}
+        rules={[
+          'Allowing 3 birds to escape across the screen borders consecutively triggers an instant Game Over.',
+          'Giant birds possess armored hit points requiring multiple hits to bring down.',
+          'Different projectile types feature distinct mass and bounce coefficients (e.g. Tennis Ball has 0.8 bounce vs Stone 0.3 bounce).',
+        ]}
+        visionAI={{
+          landmarks: 'Landmark 4 (Thumb Tip) and Landmark 8 (Index Tip) for pouch grab; 2D coordinate delta relative to slingshot fork',
+          distance: '1.5 – 3 feet (45 – 90 cm) centered in front of camera',
+          lighting: 'Bright ambient lighting with clean fingertip visibility',
+          notes: 'Fling shot triggers when the Euclidean distance between thumb and index finger expands past 45px.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why did I get a Strike when I didn\'t miss a shot?',
+            a: 'A strike is incurred whenever a bird completes its flight across the screen without being hit. Keep an eye on incoming birds and don\'t let 3 escape.',
+          },
+          {
+            q: 'How do I choose different projectiles like Cookies or Tennis Balls?',
+            a: 'Select your preferred ammo from the arsenal picker on the pre-game menu screen before clicking start.',
+          },
+          {
+            q: 'Can I play with a mouse or touch screen?',
+            a: 'Yes. Simply click or touch the slingshot pouch, drag backward to pull the rubber bands, and release to shoot.',
+          },
+        ]}
+      />
     </div>
   );
 }

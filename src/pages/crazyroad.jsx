@@ -21,6 +21,7 @@ import { createPRNG } from '../utils/prng';
 import PostGameProgression from '../components/PostGameProgression';
 import AdSlot from '../components/ads/AdSlot';
 import AnimeCam from '../components/AnimeCam';
+import GameManual from '../components/GameManual';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // CONSTANTS & GAME CONFIG
@@ -760,14 +761,13 @@ export default function TrafficRiderGame() {
     const isMobile = window.innerWidth < 640;
     const ASPECT = 460 / 640; // width / height
     const padX = isMobile ? 16 : 48;
-    const padY = isMobile ? 24 : 48;
-    const maxW = Math.min(window.innerWidth - padX, 620);
-    const maxH = Math.min(window.innerHeight - padY, 860);
+    const maxW = Math.min(window.innerWidth - padX, 560);
+    const maxH = Math.min(Math.round(window.innerHeight * 0.72), 700);
 
     let w, h;
     if (maxW / maxH > ASPECT) {
       // Height-limited
-      h = maxH;
+      h = Math.max(420, maxH);
       w = h * ASPECT;
     } else {
       // Width-limited
@@ -807,7 +807,7 @@ export default function TrafficRiderGame() {
   }, [resizeCanvas]);
 
   return (
-    <div className="min-h-screen bg-neo-dots text-black flex flex-col items-center justify-center p-2 sm:p-4 select-none font-sans relative overflow-hidden">
+    <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 select-none font-sans relative">
       {/* Back button */}
       <button
         onClick={() => {
@@ -978,6 +978,81 @@ export default function TrafficRiderGame() {
           setShowModeModal(true);
           setIsPlaying(false);
         }}
+      />
+
+      {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
+      <GameManual
+        gameId="crazyroad"
+        title="Crazy Road (Traffic Highway Racer)"
+        subtitle="High-Speed 3-Lane Reflex Highway with Gesture Steering & Nitro Boost"
+        badge="ARCADE RACING"
+        badgeBg="bg-neo-lime"
+        overview="Crazy Road puts you behind the wheel of a high-speed sports car on a bustling multi-lane highway. Using discrete hand gestures recognized via your webcam, you shift between three highway lanes to weave through oncoming traffic, collect golden score coins (+25 points each), and build nitro meter charge. Surviving continuous traffic increases your speed multiplier, while reckless driving or rear-ending civilian vehicles triggers an immediate collision."
+        controls={[
+          {
+            emoji: '☝️',
+            action: 'Shift to Lane 1 (Left)',
+            type: 'Steering',
+            gesture: '☝️ DRAW (Single Index Finger Raised)',
+            alternative: 'Key 1 or Left Arrow (←)',
+            detail: 'Smoothly steers your vehicle into the leftmost highway lane (Lane 0).',
+          },
+          {
+            emoji: '✋',
+            action: 'Shift to Lane 2 (Center)',
+            type: 'Steering',
+            gesture: '✋ STOP (Open Palm Facing Camera)',
+            alternative: 'Key 2 or Up Arrow (↑)',
+            detail: 'Positions your vehicle in the central cruising lane (Lane 1).',
+          },
+          {
+            emoji: '🤟',
+            action: 'Shift to Lane 3 (Right)',
+            type: 'Steering',
+            gesture: '🤟 ROCK (Rock / Horns Sign)',
+            alternative: 'Key 3 or Right Arrow (→)',
+            detail: 'Steers your vehicle into the rightmost overtaking lane (Lane 2).',
+          },
+          {
+            emoji: '✊',
+            action: 'Engage Nitro Boost',
+            type: 'Turbo Propulsion',
+            gesture: '✊ PAN / Closed Fist',
+            alternative: 'Spacebar or B Key',
+            detail: 'Activates high-velocity turbo speed (16 px/frame for 3,500ms) once boost charge reaches 100%.',
+          },
+        ]}
+        scoring={[
+          { item: 'Survival Travel Distance', points: 'Continuous (proportional to vehicle speed)' },
+          { item: 'Golden Coin Pickups', points: '+25 Points each' },
+          { item: 'Nitro Boost Travel', points: '2x Speed Progression Multiplier' },
+          { item: '1v1 Multiplayer Match Win', points: '+200 Bonus XP & Victory Trophy' },
+        ]}
+        rules={[
+          'Colliding with any civilian traffic vehicle triggers an immediate crash and ends your solo run.',
+          'Nitro boost requires a full 100% boost charge meter before it can be engaged.',
+          'In 1v1 Multiplayer, you race for 60 seconds against a live rival; the driver with the highest score or the survivor of an opponent crash wins.',
+        ]}
+        visionAI={{
+          landmarks: '21 Hand Landmarks (analyzed for single finger extension, open palm spread, rock conformation, and closed fist)',
+          distance: '1.5 – 3 feet (45 – 90 cm) centered with camera',
+          lighting: 'Bright frontal lighting; avoid strong backlight from windows',
+          notes: 'Keep hand upright in front of the lens. Gestures are debounced every 100ms for stable lane positioning without jitter.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why is the car not switching lanes when I show my hand?',
+            a: 'Check the floating gesture indicator in the upper right. Ensure your hand is within the camera frame and cleanly matches ☝️ (Index), ✋ (Palm), or 🤟 (Rock).',
+          },
+          {
+            q: 'Can I play Crazy Road using my keyboard if my webcam is busy?',
+            a: 'Yes. Steer using the 1, 2, and 3 number keys or Left / Up / Right arrow keys, and trigger your nitro boost with Spacebar or B.',
+          },
+          {
+            q: 'How does the Nitro meter recharge?',
+            a: 'The turbo boost meter fills steadily as you drive without crashing. Once it hits 100%, form a closed fist (✊) or press Spacebar.',
+          },
+        ]}
       />
     </div>
   );

@@ -102,33 +102,38 @@ const GAMES = [
 ];
 
 const GESTURE_GUIDES = [
-  { emoji: '☝️', name: 'Index Point', use: 'Fruit Slash · Move Ship · Traffic' },
-  { emoji: '✌️', name: 'Peace Sign', use: 'Traffic Lane 2 · Left' },
-  { emoji: '🤟', name: 'Rock Sign', use: 'Traffic Lane 3 · Pause / Resume' },
-  { emoji: '🤏', name: 'Pinch Finger', use: 'EMP Blast · Slingshot · Bow · Flap' },
-  { emoji: '✊', name: 'Closed Fist', use: 'Cancel Aim · Nitro Boost' },
+  { emoji: '☝️', name: 'Index Point', use: 'Fruit Slash blade · Space Shooter steering · Crazy Road Lane 1' },
+  { emoji: '✋', name: 'Open Palm', use: 'Crazy Road Lane 2 · Neutral tracking readiness' },
+  { emoji: '🤟', name: 'Rock Sign', use: 'Crazy Road Lane 3 · Pause / Resume in Space & Archery' },
+  { emoji: '🤏', name: 'Pinch Fingers', use: 'Flappy Wings flap · Bow draw · Slingshot aim · EMP blast' },
+  { emoji: '✊', name: 'Closed Fist', use: 'Crazy Road Nitro boost · Cancel aim in Archery & Bird Hunter' },
+  { emoji: '✌️', name: 'Victory Sign', use: 'Stickman Showdown cycle arrow ammunition' },
 ];
 
 const FAQS = [
   {
-    q: 'Do I need to buy special motion controllers or VR sensors?',
-    a: 'No. Gesture Studio is 100% web-native. Any standard laptop webcam, USB desktop webcam, or built-in smartphone front-facing camera works instantly right inside your browser without any hardware peripherals.',
+    q: 'Do I need to buy specialized motion controllers, cameras, or VR headsets?',
+    a: 'No. Gesture Studio runs 100% inside your web browser. Any standard laptop webcam, USB desktop webcam, or built-in smartphone front camera works immediately with zero downloads, specialized hardware, or third-party device drivers.',
   },
   {
-    q: 'Does Gesture Studio store or upload my webcam video?',
-    a: 'Never. Video streams are analyzed frame-by-frame on your client device using MediaPipe WASM neural networks. Zero visual frames ever leave your computer or touch our servers.',
+    q: 'Does Gesture Studio record, store, or transmit my webcam video?',
+    a: 'Never. Video frames captured by your browser are processed on-device in temporary memory using Google MediaPipe WebAssembly neural networks. No video streams, photos, or biometric face/hand recordings are ever uploaded, recorded, or transmitted to any server.',
   },
   {
-    q: 'How do I get the best gesture tracking accuracy?',
-    a: 'Position yourself approximately 2 to 4 feet (60–120 cm) in front of the camera in a well-lit room. Ensure your hand contrasts well with your background and avoid intense light sources directly behind you.',
+    q: 'What should I do if my hand gestures are not registering accurately?',
+    a: 'Position yourself 1.5 to 3 feet (45–90 cm) in front of the lens in a well-lit room. Ensure your hand contrasts clearly with your background and avoid bright light sources (such as an open window or unshaded lamp) directly behind you.',
   },
   {
-    q: 'Can I play on both desktop and mobile devices?',
-    a: 'Yes. Gesture Studio is optimized for modern desktop browsers (Chrome, Edge, Firefox, Safari, Brave) and mobile browsers with WebGL hardware acceleration enabled.',
+    q: 'Can I still play if my webcam is unavailable or in low light?',
+    a: 'Yes! Every game on Gesture Studio includes complete alternative controls. You can use standard keyboard keys (WASD, Arrow keys, Spacebar, 1-3 number keys), mouse clicking/dragging, or mobile multi-touch virtual pads.',
   },
   {
-    q: 'Is Gesture Studio free to play?',
-    a: 'Yes. All games, multiplayer lobbies, and progression achievements are free to play for everyone. We support platform maintenance and ongoing development through non-intrusive banner advertising.',
+    q: 'How does the real-time 1v1 multiplayer work?',
+    a: 'Multiplayer titles like Stickman Showdown, Fruit Slash, and Crazy Road synchronize game state across players using low-latency WebSocket connections. You can enter random public matchmaking or generate a private invite code to challenge friends.',
+  },
+  {
+    q: 'Which web browsers are supported?',
+    a: 'Gesture Studio supports all modern browsers with WebAssembly and WebGL enabled, including Google Chrome, Microsoft Edge, Mozilla Firefox, Brave, and Apple Safari on both desktop and mobile operating systems.',
   },
 ];
 
@@ -372,7 +377,7 @@ export default function Home() {
           </div>
 
           <p className="text-zinc-800 text-base sm:text-xl font-medium max-w-2xl mt-2 leading-relaxed">
-            Turn your webcam into an interactive playground. Paint with hand gestures, slice fruits, drive supercars, and battle mobs in thin air.
+            Play 7 touchless arcade and multiplayer games directly in your browser using standard webcam computer vision. Zero game downloads, zero specialized controllers, and 100% on-device AI hand tracking.
           </p>
 
           {/* Feature Quick Chips */}
@@ -571,17 +576,17 @@ export default function Home() {
           </h2>
 
           <p className="font-mono text-xs sm:text-sm text-zinc-700 leading-relaxed mb-6 font-medium">
-            Gesture Studio is an innovative web entertainment platform built on top of state-of-the-art computer vision models. By combining Google MediaPipe’s high-precision neural networks with WebAssembly (WASM) and hardware-accelerated WebGL rendering, our engine captures, infers, and tracks 21 distinct three-dimensional skeletal coordinates on your hand in real time—all within standard web browsers without requiring external drivers, specialized depth cameras, or game downloads.
+            Gesture Studio is an interactive web entertainment platform powered by on-device computer vision. Combining Google MediaPipe's hand tracking neural networks with WebAssembly (WASM) and hardware-accelerated HTML5 Canvas rendering, our engine captures, infers, and tracks 21 three-dimensional skeletal joint coordinates on your hand in real time—all within standard modern web browsers without requiring external drivers, specialized depth cameras, or game downloads.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             <div className="bg-[#FEF08A] border-3 border-black p-5 shadow-neo-sm">
               <span className="text-3xl block mb-2">⚡</span>
               <h3 className="font-display font-black text-base uppercase mb-1.5">
-                Sub-16ms Latency
+                Sub-16ms Frame Budget
               </h3>
-              <p className="font-mono text-xs text-zinc-800 leading-normal">
-                Inference loops execute directly on your local GPU or CPU shaders via WebGL canvas pipelines, achieving up to 60 frames per second response times for ultra-smooth responsiveness.
+              <p className="font-mono text-xs text-zinc-800 leading-normal font-medium">
+                Inference loops execute directly on your local GPU/CPU shaders via WebAssembly, operating at up to 60 frames per second for immediate input response without cloud processing latency.
               </p>
             </div>
 
@@ -590,8 +595,8 @@ export default function Home() {
               <h3 className="font-display font-black text-base uppercase mb-1.5">
                 Zero Video Transmission
               </h3>
-              <p className="font-mono text-xs text-zinc-800 leading-normal">
-                Your camera frames are processed on-the-fly entirely in temporary browser memory. No video, images, or biometric recordings are ever uploaded, transmitted, or stored on external servers.
+              <p className="font-mono text-xs text-zinc-800 leading-normal font-medium">
+                Camera frames from <code>navigator.mediaDevices.getUserMedia()</code> are processed purely in ephemeral browser memory. Zero video streams, photos, or biometric face/hand recordings are ever stored or transmitted to external servers.
               </p>
             </div>
 
@@ -600,9 +605,39 @@ export default function Home() {
               <h3 className="font-display font-black text-base uppercase mb-1.5">
                 21 3D Landmark Tracking
               </h3>
-              <p className="font-mono text-xs text-zinc-800 leading-normal">
-                From pinch gestures in archery and slingshots to open-palm swipes in Fruit Slash, coordinates are calculated geometrically to ensure intuitive, accessible touchless interaction.
+              <p className="font-mono text-xs text-zinc-800 leading-normal font-medium">
+                From pinch Euclidean distance calculations in Archery and Slingshots to index finger tip tracking in Fruit Slash and Space Shooter, coordinates are computed geometrically in real time.
               </p>
+            </div>
+          </div>
+
+          {/* Technical Pipeline Architecture Steps */}
+          <div className="border-2 sm:border-3 border-black bg-neo-cream p-4 sm:p-5">
+            <h4 className="font-display font-black text-sm uppercase tracking-wider text-black mb-3 flex items-center gap-2">
+              <span>🔬</span>
+              <span>The In-Browser Computer Vision Pipeline</span>
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs font-mono">
+              <div className="bg-white border-2 border-black p-3">
+                <span className="bg-neo-yellow px-1.5 py-0.5 border border-black font-black text-[10px] block w-fit mb-1">STEP 1</span>
+                <strong className="block text-black uppercase mb-1">Video Ingestion</strong>
+                <p className="text-zinc-700 text-[11px] leading-snug">Local camera frames stream at 30–60 FPS to an offscreen HTML5 video buffer.</p>
+              </div>
+              <div className="bg-white border-2 border-black p-3">
+                <span className="bg-neo-cyan px-1.5 py-0.5 border border-black font-black text-[10px] block w-fit mb-1">STEP 2</span>
+                <strong className="block text-black uppercase mb-1">WASM Landmark Inference</strong>
+                <p className="text-zinc-700 text-[11px] leading-snug">MediaPipe ML model evaluates hand presence and calculates 21 3D joint landmark coordinates.</p>
+              </div>
+              <div className="bg-white border-2 border-black p-3">
+                <span className="bg-neo-pink px-1.5 py-0.5 border border-black font-black text-[10px] block w-fit mb-1">STEP 3</span>
+                <strong className="block text-black uppercase mb-1">Gesture Classification</strong>
+                <p className="text-zinc-700 text-[11px] leading-snug">Mathematical heuristics detect pinch proximity, finger angles, closed fists, and open palms.</p>
+              </div>
+              <div className="bg-white border-2 border-black p-3">
+                <span className="bg-neo-lime px-1.5 py-0.5 border border-black font-black text-[10px] block w-fit mb-1">STEP 4</span>
+                <strong className="block text-black uppercase mb-1">Canvas Render Loop</strong>
+                <p className="text-zinc-700 text-[11px] leading-snug">Game engine updates physical collisions, scores, and particles in hardware-accelerated 2D canvas.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -613,26 +648,32 @@ export default function Home() {
             <span className="neo-tag bg-[#FDA4AF] text-black border-2 border-black font-mono text-[10px] font-black uppercase">
               GAME MODES & COMMUNITY
             </span>
+            <span className="neo-tag bg-neo-yellow text-black border-2 border-black font-mono text-[10px] font-black uppercase">
+              CROSS-PLATFORM INPUT
+            </span>
           </div>
 
           <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight mb-4">
-            Competitive Hand-Tracking Gaming: Solo, Duels, & Leaderboards
+            Competitive Gaming: Solo, Real-Time Duels &amp; Full Input Accessibility
           </h2>
 
           <div className="space-y-4 font-mono text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium">
             <p>
-              Whether you are practicing hand-eye coordination in single-player arcade sessions or competing against rivals across the globe, Gesture Studio delivers a full-featured competitive ecosystem:
+              Whether you are training motor reflexes in single-player sessions or competing against rivals across the globe, Gesture Studio delivers a robust ecosystem with complete input flexibility:
             </p>
 
             <ul className="list-disc pl-5 space-y-2 text-zinc-800 font-semibold">
               <li>
-                <strong className="text-black font-black uppercase">Solo Arcade Challenges:</strong> Sharpen your reflex speed in Fruit Slash, navigate high-density traffic in Crazy Road, or test your trajectory calculations in Archery Challenge and Bird Hunter.
+                <strong className="text-black font-black uppercase">Solo Arcade Challenges:</strong> Sharpen reflex speed in Fruit Slash, weave through dense highway traffic in Crazy Road, or calculate ballistic drop in Archery Challenge and Bird Hunter.
               </li>
               <li>
-                <strong className="text-black font-black uppercase">Real-Time 1v1 Multiplayer:</strong> Challenge online players or direct friends to live aerial archery battles in Stickman Showdown, real-time slice duels in Fruit Slash, or drag races in Crazy Road powered by Firebase Realtime Database socket synchronization.
+                <strong className="text-black font-black uppercase">Real-Time 1v1 Multiplayer:</strong> Challenge online rivals or direct friends to live aerial combat in Stickman Showdown, real-time slice battles in Fruit Slash, or drag races in Crazy Road powered by low-latency WebSocket peer synchronization.
               </li>
               <li>
-                <strong className="text-black font-black uppercase">Daily Progression & Social:</strong> Earn XP, unlock milestone badges and avatar customizations, maintain play streaks, and wager friendly coins on match outcomes.
+                <strong className="text-black font-black uppercase">Leaderboards &amp; Cloud Progression:</strong> Global rankings, daily reward streaks, unlockable achievements, and player level progression stored securely in Cloud Firestore.
+              </li>
+              <li>
+                <strong className="text-black font-black uppercase">Universal Input Fallbacks:</strong> If a webcam is unavailable or lighting is low, every title fully supports standard Keyboard (WASD, Arrows, Space), tactile Mouse clicking/dragging, or mobile multi-touch virtual on-screen controls.
               </li>
             </ul>
           </div>

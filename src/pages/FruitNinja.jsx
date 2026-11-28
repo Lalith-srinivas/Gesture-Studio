@@ -8,6 +8,7 @@ import { usePlayer } from "../hooks/usePlayer";
 import PostGameProgression from "../components/PostGameProgression";
 import AdSlot from "../components/ads/AdSlot";
 import AnimeCam from "../components/AnimeCam";
+import GameManual from "../components/GameManual";
 import { createPRNG } from "../utils/prng";
 import { useMultiplayer } from "../context/MultiplayerContext";
 import GameModeModal from "../components/multiplayer/GameModeModal";
@@ -224,7 +225,11 @@ export default function FruitNinja() {
   useEffect(() => {
     const resize = () => {
       const c = canvasRef.current;
-      if (c) { c.width = window.innerWidth; c.height = window.innerHeight; }
+      if (c) {
+        const parent = c.parentElement;
+        c.width = parent ? parent.clientWidth : window.innerWidth;
+        c.height = parent ? parent.clientHeight : window.innerHeight;
+      }
     };
     resize();
     window.addEventListener("resize", resize);
@@ -641,8 +646,15 @@ export default function FruitNinja() {
       last = { x, y };
     };
     const onUp = () => { last = null; stateRef.current.trail = []; };
-    const onMouse = e => onMove(e.clientX, e.clientY);
-    const onTouch = e => { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); };
+    const onMouse = (e) => {
+      const r = canvas.getBoundingClientRect();
+      onMove(e.clientX - r.left, e.clientY - r.top);
+    };
+    const onTouch = (e) => {
+      if (e.cancelable) e.preventDefault();
+      const r = canvas.getBoundingClientRect();
+      onMove(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+    };
     canvas.addEventListener("mousemove", onMouse);
     canvas.addEventListener("touchmove", onTouch, { passive: false });
     canvas.addEventListener("mouseup", onUp);
@@ -778,18 +790,20 @@ export default function FruitNinja() {
   const bombsLeft = MAX_BOMBS - displayBombs;
 
   return (
-    <div
-      className="relative w-screen h-screen overflow-hidden select-none font-sans"
-      style={{ cursor: "crosshair", background: "#0c0a17" }}
-    >
-      <video
-        ref={videoRef}
-        autoPlay
-        playsInline
-        muted
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ transform: "scaleX(-1)", opacity: 0.04, pointerEvents: "none" }}
-      />
+    <div className="w-full min-h-screen bg-neo-dots text-black select-none font-sans flex flex-col">
+      {/* ── Active Game Arena Viewport ─────────────────────────────────── */}
+      <div
+        className="relative w-full h-[75vh] min-h-[520px] max-h-[760px] overflow-hidden select-none"
+        style={{ cursor: "crosshair", background: "#0c0a17" }}
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          playsInline
+          muted
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ transform: "scaleX(-1)", opacity: 0.04, pointerEvents: "none" }}
+        />
 
       {/* Back Button */}
       <button
@@ -1036,6 +1050,74 @@ export default function FruitNinja() {
       <style>{`
         @keyframes fnpulse { from { opacity: 1; } to { opacity: 0.45; } }
       `}</style>
+      </div>
+
+      {/* ── Scrollable Game Manual (Permanently Mounted & Fully Indexable) ── */}
+      <GameManual
+        gameId="fruit-ninja"
+        title="Fruit Slash (Arcade Blade)"
+        subtitle="Real-Time MediaPipe Hand Tracking Fruit Slicer"
+        badge="⚔️ 1v1 MULTIPLAYER & SOLO"
+        badgeBg="bg-[#FDA4AF]"
+        accentBg="bg-[#FB7185]"
+        overview="Fruit Slash is a high-speed motion arcade game powered by MediaPipe computer vision. Airborne watermelons, pineapples, oranges, and strawberries are tossed upward into the arena. Use your index finger in mid-air or drag your mouse/touchscreen to slice fruits, trigger slow-motion bomb defense mechanics, and build up high-multiplier slicing combos."
+        controls={[
+          {
+            emoji: '☝️',
+            action: 'Airborne Fruit Slicing',
+            type: 'Primary Slicing',
+            gesture: 'Point index finger (MediaPipe Landmark 8) toward camera and slash through fruits',
+            alternative: 'Click and drag mouse or swipe finger across touchscreen',
+            detail: 'Slicing line segments are calculated between consecutive frame positions. High velocity movement produces sharp slicing trails.',
+          },
+          {
+            emoji: '💣',
+            action: 'Dodge Explosive Bombs',
+            type: 'Hazard Evasion',
+            gesture: 'Pull hand back or slice around the bomb path without intersecting its radius',
+            alternative: 'Avoid dragging mouse/touch over bomb entities',
+            detail: 'Slicing 1 bomb triggers a 3-second slow-motion factor (0.38x speed). Slicing 3 bombs results in an immediate game over.',
+          },
+          {
+            emoji: '⚔️',
+            action: '1v1 Coin Wager Match',
+            type: 'Multiplayer',
+            gesture: 'Select Switch to Multiplayer to challenge rivals or accept live friend invites',
+            alternative: 'Touch/Click lobby buttons to configure wager stakes',
+            detail: '60-second synchronized timer. The player with the highest score or last survivor wins the match stakes.',
+          },
+        ]}
+        rules={[
+          'Missing 10 launched fruits results in Game Over (10 starting lives).',
+          'Slicing 3 bombs causes an instant defeat.',
+          'Slicing a single bomb activates 180 frames (~3 seconds) of slow-motion time dilation.',
+          'Fruits launch upward with randomized trajectory angles between 45° and 135°.',
+          'Each fruit cut grants points and emits fruit-specific color particle bursts.',
+        ]}
+        scoring={[
+          { item: 'Pineapple 🍍', points: '5 pts' },
+          { item: 'Grape 🍇', points: '4 pts' },
+          { item: 'Watermelon 🍉 / Strawberry 🍓 / Peach 🍑', points: '3 pts' },
+          { item: 'Orange 🍊 / Lemon 🍋 / Kiwi 🥝', points: '2 pts' },
+          { item: 'Combo Streaks (3+ in single stroke)', points: 'Floating Multipliers & Bonus XP' },
+        ]}
+        visionAI={{
+          landmarks: 'Landmark 8 (Index Fingertip), mirrored horizontally',
+          distance: '1.5 – 3 feet (45 – 90 cm) from camera',
+          lighting: 'Even front lighting; avoid harsh backlight from windows behind you',
+          notes: 'Keep index finger extended. Fast hand motions register cleanly as long as the hand stays within camera frame.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why is my blade trail not appearing?',
+            a: 'Check your browser camera permissions to ensure camera access is allowed. Confirm no other app (Zoom, Teams, Discord) is locking the webcam.',
+          },
+          {
+            q: 'Can I play Fruit Slash on mobile or without a webcam?',
+            a: 'Yes! Fruit Slash fully supports direct touchscreen swiping and mouse dragging.',
+          },
+        ]}
+      />
     </div>
   );
 }

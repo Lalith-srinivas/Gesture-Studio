@@ -8,6 +8,7 @@ import PostGameProgression from "../components/PostGameProgression";
 import InGameGestureGuide from "../components/InGameGestureGuide";
 import AdSlot from "../components/ads/AdSlot";
 import AnimeCam from "../components/AnimeCam";
+import GameManual from "../components/GameManual";
 
 /**
  * SpaceShooter.jsx
@@ -2068,11 +2069,12 @@ export default function SpaceShooter({ gesturePosition = null, onGameComplete = 
   const gestureReady = handTracked || !!(gesturePosition && gesturePosition.active !== undefined);
 
   return (
-    <div
-      ref={wrapRef}
-      className={`relative w-full h-full min-h-[480px] bg-[#05040c] border-[3px] border-black overflow-hidden select-none ${className}`}
-      style={{ touchAction: "none" }}
-    >
+    <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 select-none font-sans relative">
+      <div
+        ref={wrapRef}
+        className={`relative w-full max-w-5xl h-[75vh] min-h-[500px] max-h-[760px] bg-[#05040c] border-4 border-black shadow-neo-2xl overflow-hidden select-none ${className}`}
+        style={{ touchAction: "none" }}
+      >
       <canvas ref={canvasRef} className="absolute inset-0 block" />
 
       {/* Back to Home Button */}
@@ -2355,6 +2357,83 @@ export default function SpaceShooter({ gesturePosition = null, onGameComplete = 
           </div>
         </div>
       )}
+      </div>
+
+      {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
+      <GameManual
+        gameId="space-shooter"
+        title="Space Shooter (Void Defender)"
+        subtitle="Top-Down Sci-Fi Arcade Shooter with Hand Steering & EMP Shockwaves"
+        badge="ARCADE SHOOTER"
+        badgeBg="bg-[#5AC8FA]"
+        overview="Command an advanced starfighter against endless waves of alien fighters, rogue asteroids, and multi-phase void bosses. Steer your starship directly by tracking your index finger in 2D space, trigger an EMP Shockwave by pinching your thumb and index finger to vaporize incoming projectiles, or use rock gestures to pause tactical combat. Collect dropped power-up capsules (Rapid Fire, Multi-Shot, Energy Shields, Plasma Cannons, Extra Lives, Space Bombs) and build combo multipliers by eliminating targets in quick succession."
+        controls={[
+          {
+            emoji: '☝️',
+            action: 'Starfighter Steering',
+            type: 'Flight Navigation',
+            gesture: '☝️ Index Finger Tracking (Smooth 2D coordinate following)',
+            alternative: 'WASD / Arrow Keys or Mouse / Touch Drag',
+            detail: 'Starfighter follows the tracked position on the flight deck with responsive lerp smoothing.',
+          },
+          {
+            emoji: '⚡',
+            action: 'Primary Plasma Blasters',
+            type: 'Offensive Fire',
+            gesture: 'Auto-Fire (Continuous when hand is detected in arena)',
+            alternative: 'Auto-Fires continuously',
+            detail: 'Twin plasma cannons discharge continuously with dynamic bullet spread and upgradeable projectile damage.',
+          },
+          {
+            emoji: '🤏',
+            action: 'EMP Shockwave Blast',
+            type: 'Defensive Ordnance',
+            gesture: '🤏 PINCH (Thumb & Index tap)',
+            alternative: 'Spacebar or Enter',
+            detail: 'Emits an expanding kinetic electromagnetic pulse (1.0s cooldown) clearing nearby projectiles and dealing high area damage.',
+          },
+          {
+            emoji: '🤟',
+            action: 'Tactical Pause',
+            type: 'Game State',
+            gesture: '🤟 ROCK (Rock / Horns Sign)',
+            alternative: 'Escape or P Key',
+            detail: 'Freezes combat simulation for tactical assessment and control recalibration.',
+          },
+        ]}
+        scoring={[
+          { item: 'Scout Drone Elimination', points: '+50 Points' },
+          { item: 'Fighter Ship Destruction', points: '+100 Points' },
+          { item: 'Armored Void Frigate', points: '+250 Points' },
+          { item: 'Alien Flagship / Boss Core', points: '+2,500+ Points' },
+          { item: 'Rapid Elimination Combo', points: 'Up to 5x Score Multiplier' },
+        ]}
+        rules={[
+          'Start with 3 structural hull shields (lives); each direct laser hit or asteroid collision deducts 1 shield.',
+          'EMP Shockwave requires a 1.0-second recharge cooldown between blasts.',
+          'Boss flagships spawn with impenetrable phased shields and dense bullet patterns every several waves.',
+        ]}
+        visionAI={{
+          landmarks: 'Landmark 8 (Index Tip) for 2D positioning; Landmark 4 (Thumb Tip) and Landmark 8 for distance pinch calculation',
+          distance: '1.5 – 3 feet (45 – 90 cm) centered in front of camera',
+          lighting: 'Uniform room illumination; avoid dark shadows across your hand',
+          notes: 'Keep index finger extended toward camera. Pinch gesture triggers when thumb and index tip distance falls under 45px.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why is the ship not firing automatically?',
+            a: 'The ship fires automatically as long as your hand is tracked and the game state is active. Check that the camera indicator shows your hand is detected.',
+          },
+          {
+            q: 'How do I trigger the EMP shockwave?',
+            a: 'Pinch your thumb and index finger together firmly, or press the Spacebar on your keyboard. A 1-second recharge ring prevents accidental double-activation.',
+          },
+          {
+            q: 'Can I play with a mouse or trackpad instead?',
+            a: 'Yes. Simply click and drag anywhere on the combat canvas, or use the WASD / Arrow keys on your keyboard.',
+          },
+        ]}
+      />
     </div>
   );
 }

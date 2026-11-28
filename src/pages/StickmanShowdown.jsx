@@ -12,6 +12,7 @@ import { MULTIPLAYER_ARENA, ARROW_TYPES } from '../games/stickman/StickmanLevels
 import MultiplayerLobbyModal from '../components/multiplayer/MultiplayerLobbyModal';
 import MultiplayerResultModal from '../components/multiplayer/MultiplayerResultModal';
 import AnimeCam from '../components/AnimeCam';
+import GameManual from '../components/GameManual';
 
 const MAX_HP = 150;
 const MATCH_DURATION_SEC = 90;
@@ -54,14 +55,6 @@ export default function StickmanShowdown() {
 
   // Active arrow selection
   const [currentArrowIdx, setCurrentArrowIdx] = useState(0);
-
-  // First-time player detection: Guide new warriors through Gesture Academy first!
-  useEffect(() => {
-    const hasCompletedAcademy = localStorage.getItem('gesture_studio_stickman_tutorial_completed');
-    if (!hasCompletedAcademy) {
-      navigate('/gesture-academy?game=stickman', { replace: true });
-    }
-  }, [navigate]);
 
   // References
   const canvasRef = useRef(null);
@@ -1005,7 +998,7 @@ export default function StickmanShowdown() {
   };
 
   return (
-    <div ref={rootRef} className="fixed inset-0 w-full h-full bg-[#040914] text-white select-none font-sans overflow-hidden">
+    <div ref={rootRef} className="w-full min-h-screen bg-[#040914] text-white select-none font-sans relative flex flex-col items-center pt-3 pb-12 px-2 sm:px-4">
 
       {/* Hidden Webcam Video for MediaPipe Hand Tracking */}
       <video ref={videoRef} className="hidden" playsInline muted autoPlay />
@@ -1013,7 +1006,7 @@ export default function StickmanShowdown() {
       {/* ── Active Game Arena (Layer 0, Canvas Arena) ────────────────────── */}
       <div
         ref={containerRef}
-        className="absolute inset-0 w-full h-full flex items-center justify-center overflow-hidden z-0 pointer-events-auto"
+        className="relative w-full max-w-5xl h-[75vh] min-h-[500px] max-h-[720px] bg-black border-4 border-black shadow-neo-2xl flex items-center justify-center overflow-hidden z-0 pointer-events-auto"
       >
         {/* Canvas */}
         <canvas
@@ -1299,6 +1292,88 @@ export default function StickmanShowdown() {
         </div>
       )}
 
+      {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
+      <GameManual
+        gameId="stickman-showdown"
+        title="Stickman Showdown (1v1 Archer Arena)"
+        subtitle="Real-Time Multiplayer Platform Bow Combat with Dual-Hand AI Vision"
+        badge="1V1 MULTIPLAYER"
+        badgeBg="bg-neo-pink"
+        overview="Enter the 1v1 multiplayer arena for real-time tactical stickman combat. Stickman Showdown pairs you against live online opponents in an intense 90-second archer duel across tiered floating platforms and destructible crates. Powered by Dual-Hand MediaPipe computer vision: use your non-dominant hand to sprint and jump across platforms, your dominant hand to draw and release the recurve bowstring, and victory signs to cycle special arrow ammunition (Standard, Explosive TNT, Ice Freeze, Triple Split, Piercing Sniper). Also fully supports keyboard, mouse, and on-screen mobile virtual touch controls."
+        controls={[
+          {
+            emoji: '🏃',
+            action: 'Movement & Jumping',
+            type: 'Platform Locomotion',
+            gesture: 'Left Hand (Horizontal delta for sprint; upward raise for jump)',
+            alternative: 'A / D Keys (Move) & W / Spacebar / Up Arrow (Jump)',
+            detail: 'Physics-driven horizontal running (4.2 speed) and platform jump velocity (-10.5 impulse).',
+          },
+          {
+            emoji: '🏹',
+            action: 'Aim & Draw Bowstring',
+            type: 'Weapon Tension',
+            gesture: 'Right Hand Pinch (Thumb & Index together)',
+            alternative: 'Mouse Left-Click Hold / Drag or On-Screen Aim Pad',
+            detail: 'Stretches virtual bowstring, increasing kinetic arrow speed up to a 1.7x launch multiplier.',
+          },
+          {
+            emoji: '🎯',
+            action: 'Loose Arrow (Release Shot)',
+            type: 'Discharge',
+            gesture: 'Release Right Hand Pinch (Fingers apart)',
+            alternative: 'Release Mouse button or Touch Shoot button',
+            detail: 'Launches projectile along calculated arc with downward gravity drop.',
+          },
+          {
+            emoji: '⚔️',
+            action: 'Quick Melee Slash',
+            type: 'Close Combat',
+            gesture: 'Closed Fist / Proximity Strike',
+            alternative: 'F Key or Close-Range Melee button',
+            detail: 'Delivers a rapid 25 damage melee dagger slash when an opponent is within 65px.',
+          },
+          {
+            emoji: '✌️',
+            action: 'Cycle Arrow Ammo Type',
+            type: 'Arsenal Switch',
+            gesture: '✌️ Victory Sign (Dominant Hand)',
+            alternative: '1 – 5 Number Keys or Tap Arrow Icon',
+            detail: 'Switches between Standard, Fire/TNT, Frost, Triple-Shot, and Penetrator arrows.',
+          },
+        ]}
+        scoring={[
+          { item: 'Standard Arrow Torso Hit', points: '25 – 40 Damage (based on arrow type)' },
+          { item: 'Headshot Critical Strike', points: '2.2x Critical Damage Multiplier' },
+          { item: 'TNT Crate Detonation', points: '55 Blast Area Damage (75px radius)' },
+          { item: '1v1 Match Victory', points: '+250 Trophy Points & Player Rating' },
+        ]}
+        rules={[
+          'Each fighter enters combat with 150 HP; standing near exploding TNT damages both players within the 75px radius.',
+          'Arrows collide with platforms and crates, providing tactical physical cover against incoming fire.',
+          'Match duration is strictly 90 seconds. If neither player is eliminated, the warrior with higher remaining HP wins.',
+        ]}
+        visionAI={{
+          landmarks: 'Dual-Hand tracking running at maxNumHands: 2 simultaneously; tracks Landmark 8 (Index) and Landmark 4 (Thumb) per hand',
+          distance: '2 – 4 feet (60 – 120 cm) centered in front of camera',
+          lighting: 'Even illumination; keep both hands positioned within the AnimeCam preview',
+          notes: 'Sit facing your webcam with both hands visible in the anime camera feed. Ensure left and right hands do not overlap in 2D space.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why is my stickman not jumping using hand gestures?',
+            a: 'Check that your left hand is clearly visible in the camera preview and raises above chest level. You can also press W or Spacebar on your keyboard.',
+          },
+          {
+            q: 'How does 1v1 matchmaking work?',
+            a: 'Choose Random Matchmaking to be paired with any active online player, or create a private room and share the room code with a friend.',
+          },
+          {
+            q: 'Can I play Stickman Showdown on mobile?',
+            a: 'Yes. Rotate your phone to landscape mode, where virtual on-screen movement buttons and a virtual shoot trigger appear automatically.',
+          },
+        ]}
+      />
     </div>
   );
 }

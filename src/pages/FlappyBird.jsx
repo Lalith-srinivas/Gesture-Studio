@@ -23,6 +23,7 @@ import { useTrackSoloGame } from "../hooks/useTrackSoloGame";
 import PostGameProgression from "../components/PostGameProgression";
 import AdSlot from "../components/ads/AdSlot";
 import AnimeCam from "../components/AnimeCam";
+import GameManual from "../components/GameManual";
 
 /* ─── Constants ─────────────────────────────────────────── */
 const BASE_W = 480;
@@ -483,7 +484,7 @@ export default function FlappyBird({ onReady }) {
   const isFlapping = currentGesture === GESTURES.PINCH || currentGesture === GESTURES.PAN;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-neo-dots text-black select-none relative overflow-hidden font-sans">
+    <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 select-none relative font-sans">
       {/* Back button */}
       <button
         onClick={() => navigate('/')}
@@ -641,6 +642,63 @@ export default function FlappyBird({ onReady }) {
       <div className="mt-4 neo-tag bg-white font-mono text-xs text-black">
         TIP: PINCH FINGERS OR HIT SPACE TO FLAP
       </div>
+
+      {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
+      <GameManual
+        gameId="flappy-bird"
+        title="Flappy Wings"
+        subtitle="Physics-Based Airborne Obstacle Navigation with Pinch Gestures"
+        badge="ARCADE ENDLESS"
+        badgeBg="bg-neo-yellow"
+        overview="Flappy Wings challenges players to guide a persistent avian hero through an endless corridor of subterranean pipe obstacles. Powered by Newtonian gravity (0.32 px/f² constant downward acceleration) and instantaneous flap impulses (-8.0 px/f vertical velocity), every wing stroke must be calculated with precision. Flap upward using a rapid thumb-to-index pinch or closed fist gesture tracked live by your webcam, or rely on tactile mouse clicks, screen taps, or keyboard spacebar inputs."
+        controls={[
+          {
+            emoji: '🤏',
+            action: 'Flap Wings (Upward Lift)',
+            type: 'Vertical Propulsion',
+            gesture: '🤏 PINCH (Thumb & Index tap) or ✊ Closed Fist',
+            alternative: 'Spacebar, ArrowUp (↑), or Screen Tap / Click',
+            detail: 'Applies an immediate vertical upward impulse (FLAP_FORCE: -8.0) to counteract downward gravity.',
+          },
+          {
+            emoji: '▶️',
+            action: 'Launch Flight Session',
+            type: 'Game State',
+            gesture: 'Open Hand to Pinch',
+            alternative: 'Click "Start Flapping" or press Spacebar',
+            detail: 'Transitions bird from hovering start state into active obstacle corridor.',
+          },
+        ]}
+        scoring={[
+          { item: 'Pipe Obstacle Traversal', points: '+1 Point per cleared pipe pair' },
+          { item: 'Personal Best Record', points: 'Automatically saved and synced to cloud player profile' },
+        ]}
+        rules={[
+          'Contact with the upper or lower pipe structures causes an instant fatal collision.',
+          'Touching the moving ground terrain boundary (height: 72px) immediately ends the flight run.',
+          'Downward gravity accelerates continuously up to terminal velocity (10 px/f cap).',
+        ]}
+        visionAI={{
+          landmarks: 'Landmark 4 (Thumb Tip) and Landmark 8 (Index Tip) for Euclidean pinch distance; all 5 fingertips relative to palm base for fist detection',
+          distance: '1.5 – 3 feet (45 – 90 cm) centered in front of camera',
+          lighting: 'Balanced frontal illumination with clean background contrast',
+          notes: 'Pinch triggers on rapid close/release cycles. Keep your hand steady and upright in front of the lens.',
+        }}
+        troubleshooting={[
+          {
+            q: 'Why does the bird immediately fall to the ground when starting?',
+            a: 'Gravity is active the moment gameplay begins. Trigger your first pinch or press the Spacebar immediately after clicking start.',
+          },
+          {
+            q: 'Why are my pinches not registering?',
+            a: 'Watch the live gesture indicator badge in the lower right. If it stays white, bring your hand closer to the camera lens or increase room lighting.',
+          },
+          {
+            q: 'Can I play with my mouse or touchpad?',
+            a: 'Yes. Simply click or tap anywhere on the game canvas to flap.',
+          },
+        ]}
+      />
     </div>
   );
 }
