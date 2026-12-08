@@ -996,7 +996,7 @@ export default function ArcheryChallenge() {
 
   return (
     <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 font-sans select-none relative">
-      <div className="relative w-full max-w-5xl h-[75vh] min-h-[520px] max-h-[760px] bg-amber-50 border-4 border-black shadow-neo-2xl overflow-hidden flex flex-col">
+      <div data-game-arena="true" className="relative w-full max-w-5xl h-[75vh] min-h-[520px] max-h-[760px] bg-amber-50 border-4 border-black shadow-neo-2xl overflow-hidden flex flex-col">
       
       {/* Portrait / Rotate Device Prompt with play anyway option */}
       {orientation === 'portrait' && (

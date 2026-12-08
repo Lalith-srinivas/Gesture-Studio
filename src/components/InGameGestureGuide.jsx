@@ -44,7 +44,7 @@ const GAME_GESTURE_INFO = {
     ],
   },
   'space-shooter': {
-    title: 'Space Shooter Controls',
+    title: 'Space Rush Controls',
     tips: [
       { emoji: '☝️', label: 'Point / Move', desc: 'Steer ship smoothly' },
       { emoji: '🤏', label: 'Pinch', desc: 'EMP Blast / Clear screen' },

@@ -78,7 +78,7 @@ const GAMES = [
     id: 'space-shooter',
     emoji: '🚀',
     tag: 'SPACE ARCADE',
-    title: 'Space Shooter',
+    title: 'Space Rush',
     desc: 'Survive endless waves of galactic invaders! Steer with your index finger, trigger EMP blasts with pinch, and conquer the cosmos!',
     bg: 'bg-[#DDD6FE]',
     accent: 'bg-[#A78BFA]',
@@ -102,7 +102,7 @@ const GAMES = [
 ];
 
 const GESTURE_GUIDES = [
-  { emoji: '☝️', name: 'Index Point', use: 'Fruit Slash blade · Space Shooter steering · Crazy Road Lane 1' },
+  { emoji: '☝️', name: 'Index Point', use: 'Fruit Slash blade · Space Rush steering · Crazy Road Lane 1' },
   { emoji: '✋', name: 'Open Palm', use: 'Crazy Road Lane 2 · Neutral tracking readiness' },
   { emoji: '🤟', name: 'Rock Sign', use: 'Crazy Road Lane 3 · Pause / Resume in Space & Archery' },
   { emoji: '🤏', name: 'Pinch Fingers', use: 'Flappy Wings flap · Bow draw · Slingshot aim · EMP blast' },
@@ -181,7 +181,7 @@ export default function Home() {
             <span className="mx-4">🐦 FLAPPY WINGS</span>
             <span className="mx-4">🏹 ARCHERY CHALLENGE</span>
             <span className="mx-4">🦅 BIRD HUNTER</span>
-            <span className="mx-4">🚀 SPACE SHOOTER</span>
+            <span className="mx-4">🚀 SPACE RUSH</span>
             <span className="mx-4">⚔️ STICKMAN SHOWDOWN</span>
           </div>
         </div>

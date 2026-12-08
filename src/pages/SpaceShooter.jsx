@@ -2072,6 +2072,7 @@ export default function SpaceShooter({ gesturePosition = null, onGameComplete = 
     <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 select-none font-sans relative">
       <div
         ref={wrapRef}
+        data-game-arena="true"
         className={`relative w-full max-w-5xl h-[75vh] min-h-[500px] max-h-[760px] bg-[#05040c] border-4 border-black shadow-neo-2xl overflow-hidden select-none ${className}`}
         style={{ touchAction: "none" }}
       >
@@ -2233,7 +2234,7 @@ export default function SpaceShooter({ gesturePosition = null, onGameComplete = 
             className="w-full max-w-sm bg-[#F5F0E6] border-[4px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 text-center font-mono"
           >
             <h1 className="text-3xl font-extrabold mb-1" style={{ color: COLORS.ink }}>
-              SPACE SHOOTER
+              SPACE RUSH
             </h1>
             <div className="text-sm font-extrabold mb-4" style={{ color: COLORS.pink }}>
               SURVIVE THE VOID
@@ -2362,7 +2363,7 @@ export default function SpaceShooter({ gesturePosition = null, onGameComplete = 
       {/* ── Scrollable Verified Game Manual & Technical Guide ── */}
       <GameManual
         gameId="space-shooter"
-        title="Space Shooter (Void Defender)"
+        title="Space Rush (Void Defender)"
         subtitle="Top-Down Sci-Fi Arcade Shooter with Hand Steering & EMP Shockwaves"
         badge="ARCADE SHOOTER"
         badgeBg="bg-[#5AC8FA]"
@@ -2443,7 +2444,7 @@ export default function SpaceShooter({ gesturePosition = null, onGameComplete = 
 // ------------------------------------------------------------------
 export const spaceShooterMeta = {
   gameId: GAME_ID,
-  name: "SPACE SHOOTER",
+  name: "SPACE RUSH",
   description: "Survive endless waves of enemies, dodge deadly attacks, collect power-ups, and destroy the void.",
   category: "SPACE ARCADE",
 };

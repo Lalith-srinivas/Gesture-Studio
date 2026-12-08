@@ -334,7 +334,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'space_shooter_first',
     title: 'Void Voyager',
-    description: 'Play your first flight in Space Shooter.',
+    description: 'Play your first flight in Space Rush.',
     icon: '🚀',
     xp: 30,
     category: 'game',
@@ -344,7 +344,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'space_shooter_1000',
     title: 'Starfighter Ace',
-    description: 'Score 1,000 or more in Space Shooter.',
+    description: 'Score 1,000 or more in Space Rush.',
     icon: '✨',
     xp: 120,
     category: 'game',
@@ -354,7 +354,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'space_shooter_wave5',
     title: 'Void Vanguard',
-    description: 'Survive to Wave 5 in Space Shooter.',
+    description: 'Survive to Wave 5 in Space Rush.',
     icon: '🛸',
     xp: 200,
     category: 'game',

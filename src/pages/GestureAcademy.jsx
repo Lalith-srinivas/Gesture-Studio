@@ -101,7 +101,7 @@ const GAME_MAP = {
   'flappy-bird': { name: 'Flappy Wings', path: '/flappy-bird', emoji: '🐦' },
   'archery': { name: 'Archery Challenge', path: '/archery', emoji: '🏹' },
   'bird-hunter': { name: 'Bird Hunter', path: '/bird-hunter', emoji: '🦅' },
-  'space-shooter': { name: 'Space Shooter', path: '/space-shooter', emoji: '🚀' },
+  'space-shooter': { name: 'Space Rush', path: '/space-shooter', emoji: '🚀' },
   'stickman': { name: 'Stickman Showdown', path: '/stickman-showdown', emoji: '⚔️' },
 };
 
@@ -152,7 +152,7 @@ const ALL_LESSONS = {
     badgeBg: 'bg-neo-pink',
     description: 'Pinch your thumb tip and index fingertip firmly together.',
     usage: 'Slingshot · Bow · Flap · EMP Blast',
-    hint: 'Touch thumb to index tip. Triggers EMP blast in Space Shooter or draws bow.',
+    hint: 'Touch thumb to index tip. Triggers EMP blast in Space Rush or draws bow.',
     verify: (gesture) => gesture === GESTURES.PINCH,
   },
   'fist': {
@@ -619,7 +619,7 @@ export default function GestureAcademy() {
               : 'bg-white text-zinc-700 hover:bg-zinc-100'
           }`}
         >
-          <span>🚀 Space Shooter Tutorial</span>
+          <span>🚀 Space Rush Tutorial</span>
           <span className="bg-neo-pink text-white text-[9px] px-1 py-0.2 border border-black font-black">
             PLAYABLE
           </span>

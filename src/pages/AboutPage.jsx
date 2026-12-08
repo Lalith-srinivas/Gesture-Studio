@@ -130,7 +130,7 @@ export default function AboutPage() {
                 <span className="text-zinc-700">3-lane highway reflex steering using discrete finger, palm, and rock signs with nitro boost.</span>
               </div>
               <div className="p-3 bg-neo-cream border border-black">
-                <strong className="text-black uppercase block mb-1">🚀 Space Shooter</strong>
+                <strong className="text-black uppercase block mb-1">🚀 Space Rush</strong>
                 <span className="text-zinc-700">Top-down void combat with 2D coordinate steering, auto-plasma fire, and EMP shockwaves.</span>
               </div>
               <div className="p-3 bg-neo-cream border border-black">

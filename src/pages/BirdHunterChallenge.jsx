@@ -1230,7 +1230,7 @@ export default function BirdHunterChallenge() {
 
   return (
     <div className="w-full min-h-screen bg-neo-dots text-black flex flex-col items-center pt-4 pb-12 px-2 sm:px-4 font-sans select-none relative">
-      <div ref={containerRef} className="relative w-full max-w-5xl h-[75vh] min-h-[520px] max-h-[760px] bg-sky-200 border-4 border-black shadow-neo-2xl overflow-hidden font-sans select-none touch-none">
+      <div ref={containerRef} data-game-arena="true" className="relative w-full max-w-5xl h-[75vh] min-h-[520px] max-h-[760px] bg-sky-200 border-4 border-black shadow-neo-2xl overflow-hidden font-sans select-none touch-none">
       
       {/* Portrait / Rotate Device Prompt */}
       {orientation === 'portrait' && (

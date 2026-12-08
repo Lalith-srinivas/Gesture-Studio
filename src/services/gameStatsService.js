@@ -34,7 +34,7 @@ export const GAME_LABELS = {
   'archery':           { label: 'Archery Challenge', emoji: '🏹' },
   'bird-hunter':       { label: 'Bird Hunter', emoji: '🦅' },
   'hill-climb':        { label: 'Crazy Road', emoji: '🏎️' },
-  'space-shooter':     { label: 'Space Shooter', emoji: '🚀' },
+  'space-shooter':     { label: 'Space Rush', emoji: '🚀' },
   'stickman-showdown': { label: 'Stickman Showdown', emoji: '⚔️' },
 };
 

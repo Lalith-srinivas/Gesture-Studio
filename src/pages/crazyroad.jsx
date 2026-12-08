@@ -824,7 +824,7 @@ export default function TrafficRiderGame() {
         <span>←</span> HOME
       </button>
 
-      <div ref={containerRef} className="relative border-4 border-black shadow-neo-2xl bg-black overflow-hidden flex items-center justify-center">
+      <div ref={containerRef} data-game-arena="true" className="relative border-4 border-black shadow-neo-2xl bg-black overflow-hidden flex items-center justify-center">
         
         {/* Multiplayer 1v1 VS HUD */}
         {isMultiplayer && isPlaying && (

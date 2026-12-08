@@ -552,7 +552,7 @@ export default function FlappyBird({ onReady }) {
         <AnimeCam videoRef={videoRef} overlayCanvasRef={handOverlayRef} />
       </div>
 
-      <div className="relative w-full max-w-[480px] border-4 border-black shadow-neo-2xl bg-black">
+      <div data-game-arena="true" className="relative w-full max-w-[480px] border-4 border-black shadow-neo-2xl bg-black">
         <canvas
           ref={canvasRef}
           className="block w-full cursor-pointer touch-none"

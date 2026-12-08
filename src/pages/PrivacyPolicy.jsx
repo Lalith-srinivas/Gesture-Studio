@@ -109,7 +109,7 @@ export default function PrivacyPolicy() {
             <p className="text-zinc-800 text-sm sm:text-base leading-relaxed">
               Gesture Studio is a browser-based gaming and interactive web application that enables players to enjoy
               arcade games (including Fruit Slash, Crazy Road, Flappy Wings, Archery Challenge, Bird Hunter, Space
-              Shooter, and Stickman Showdown) using natural hand gestures via their webcam, as well as alternative keyboard and touch inputs.
+              Rush, and Stickman Showdown) using natural hand gestures via their webcam, as well as alternative keyboard and touch inputs.
             </p>
           </article>
 

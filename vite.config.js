@@ -68,7 +68,7 @@ const ROUTES = [
   {
     path: '/space-shooter',
     canonical: 'https://www.gesturestudio.in/space-shooter',
-    title: 'Space Shooter - Motion Controlled Galaxy Game | Gesture Studio',
+    title: 'Space Rush - Motion Controlled Galaxy Game | Gesture Studio',
     description: 'Survive endless waves of galactic invaders with your index finger and pinch EMP blasts.',
   },
   {
@@ -302,7 +302,7 @@ const ROUTE_CONTENTS = {
           <li><strong>Lives:</strong> You have 10 lives. Each missed fruit that falls off the bottom costs 1 life.</li>
         </ul>
         <p style="font-size:14px;color:#71717a;margin:0;">
-          Explore other games on Gesture Studio: <a href="/hill-climb" style="color:#000;font-weight:700;">Crazy Road</a>, <a href="/space-shooter" style="color:#000;font-weight:700;">Space Shooter</a>, or read our <a href="/about" style="color:#000;font-weight:700;">About Page</a>.
+          Explore other games on Gesture Studio: <a href="/hill-climb" style="color:#000;font-weight:700;">Crazy Road</a>, <a href="/space-shooter" style="color:#000;font-weight:700;">Space Rush</a>, or read our <a href="/about" style="color:#000;font-weight:700;">About Page</a>.
         </p>
       </article>
     </main>
@@ -352,7 +352,7 @@ const ROUTE_CONTENTS = {
     <main style="max-width:880px;margin:32px auto;padding:0 20px;font-family:sans-serif;color:#18181b;line-height:1.7;">
       <div style="background:#DDD6FE;border:3px solid #000;padding:32px;margin-bottom:28px;box-shadow:4px 4px 0 #000;">
         <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">SPACE ARCADE</span>
-        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Space Shooter - Galactic Hand Defender</h1>
+        <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Space Rush - Galactic Hand Defender</h1>
         <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
           Pilot an interstellar starfighter using computer vision motion tracking. Aim your ship using your fingertip, unleash auto-lasers, and charge screen-clearing EMP shockwaves using pinch gestures.
         </p>
@@ -489,7 +489,7 @@ const ROUTE_CONTENTS = {
           <li><strong>1v1 Online Duels:</strong> Challenge friends via room codes or quick-match lobbies synchronized over WebSockets.</li>
         </ul>
         <p style="font-size:14px;color:#71717a;margin:0;">
-          Explore more games: <a href="/fruit-ninja" style="color:#000;font-weight:700;">Fruit Slash</a>, <a href="/space-shooter" style="color:#000;font-weight:700;">Space Shooter</a>, or <a href="/about" style="color:#000;font-weight:700;">About Us</a>.
+          Explore more games: <a href="/fruit-ninja" style="color:#000;font-weight:700;">Fruit Slash</a>, <a href="/space-shooter" style="color:#000;font-weight:700;">Space Rush</a>, or <a href="/about" style="color:#000;font-weight:700;">About Us</a>.
         </p>
       </article>
     </main>
@@ -532,7 +532,7 @@ const ROUTE_CONTENTS = {
         <span style="background:#FFF;padding:4px 10px;border:2px solid #000;font-size:11px;font-weight:900;text-transform:uppercase;">HALL OF FAME</span>
         <h1 style="font-size:36px;font-weight:900;text-transform:uppercase;margin:14px 0 10px 0;">Gesture Studio Global Leaderboards</h1>
         <p style="font-size:16px;color:#27272a;margin-bottom:16px;">
-          View high scores and global player rankings across all games. Score points in Fruit Slash, Crazy Road, Space Shooter, and Archery Challenge to climb the tiers!
+          View high scores and global player rankings across all games. Score points in Fruit Slash, Crazy Road, Space Rush, and Archery Challenge to climb the tiers!
         </p>
       </div>
     </main>

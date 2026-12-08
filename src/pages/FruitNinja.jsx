@@ -793,6 +793,7 @@ export default function FruitNinja() {
     <div className="w-full min-h-screen bg-neo-dots text-black select-none font-sans flex flex-col">
       {/* ── Active Game Arena Viewport ─────────────────────────────────── */}
       <div
+        data-game-arena="true"
         className="relative w-full h-[75vh] min-h-[520px] max-h-[760px] overflow-hidden select-none"
         style={{ cursor: "crosshair", background: "#0c0a17" }}
       >

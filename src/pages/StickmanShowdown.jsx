@@ -1006,6 +1006,7 @@ export default function StickmanShowdown() {
       {/* ── Active Game Arena (Layer 0, Canvas Arena) ────────────────────── */}
       <div
         ref={containerRef}
+        data-game-arena="true"
         className="relative w-full max-w-5xl h-[75vh] min-h-[500px] max-h-[720px] bg-black border-4 border-black shadow-neo-2xl flex items-center justify-center overflow-hidden z-0 pointer-events-auto"
       >
         {/* Canvas */}

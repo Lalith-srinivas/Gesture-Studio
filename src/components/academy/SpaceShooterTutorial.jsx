@@ -1133,7 +1133,7 @@ export default function SpaceShooterTutorial({
               onClick={() => navigate('/space-shooter')}
               className="w-full sm:w-auto px-6 py-3 bg-neo-yellow hover:bg-yellow-300 border-3 border-black font-display font-black text-sm uppercase shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-transform"
             >
-              Play Space Shooter →
+              Play Space Rush →
             </button>
             <button
               onClick={() => {

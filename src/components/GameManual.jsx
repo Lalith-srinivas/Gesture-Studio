@@ -1,12 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+
+const GAME_ICONS = {
+  'fruit-ninja': '🍉',
+  'hill-climb': '🏎️',
+  'space-shooter': '🚀',
+  'flappy-bird': '🐦',
+  'archery': '🏹',
+  'bird-hunter': '🦅',
+  'stickman-showdown': '⚔️',
+};
 
 /**
  * GameManual.jsx
  * -----------------------------------------------------------------------------
- * Visible, responsive, Neo-Brutalist game guide and technical manual rendered
- * directly beneath active game canvases. Ensures full transparency, search/crawler
- * indexability, and player accessibility without disappearing upon React hydration.
+ * Visible, responsive, Neo-Brutalist game player bar (with Fullscreen toggle)
+ * and technical manual rendered directly beneath active game canvases.
  */
 export default function GameManual({
   gameId,
@@ -22,15 +32,131 @@ export default function GameManual({
   visionAI = {},
   troubleshooting = [],
 }) {
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const triggerResize = useCallback(() => {
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 60);
+  }, []);
+
+  const enterFullscreen = useCallback(async () => {
+    setIsFullscreen(true);
+    document.body.classList.add('gs-game-fullscreen');
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch {
+      // CSS fullscreen still works even if native Fullscreen API is unavailable
+    }
+    triggerResize();
+  }, [triggerResize]);
+
+  const exitFullscreen = useCallback(async () => {
+    setIsFullscreen(false);
+    document.body.classList.remove('gs-game-fullscreen');
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore
+    }
+    triggerResize();
+  }, [triggerResize]);
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement && isFullscreen) {
+        setIsFullscreen(false);
+        document.body.classList.remove('gs-game-fullscreen');
+        triggerResize();
+      }
+    };
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && isFullscreen) {
+        exitFullscreen();
+      }
+    };
+
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.classList.remove('gs-game-fullscreen');
+    };
+  }, [isFullscreen, exitFullscreen, triggerResize]);
+
   const scrollToGame = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const gameIcon = GAME_ICONS[gameId] || '🎮';
+
   return (
     <section
       aria-label={`${title} Player Manual and Game Guide`}
-      className="w-full max-w-5xl mx-auto mt-6 mb-16 px-3 sm:px-6 font-sans text-black select-text pointer-events-auto"
+      className="w-full max-w-5xl mx-auto mt-4 mb-16 px-3 sm:px-6 font-sans text-black select-text pointer-events-auto"
     >
+      {/* ── Poki-Style Game Player Bar (Game Name + Fullscreen Toggle) ────── */}
+      <div className="bg-white border-3 sm:border-4 border-black shadow-neo-lg px-4 py-3 mb-6 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className={`w-10 h-10 sm:w-11 sm:h-11 ${badgeBg} border-2 border-black shadow-neo-xs flex items-center justify-center text-xl sm:text-2xl shrink-0`}>
+            {gameIcon}
+          </div>
+          <div className="min-w-0">
+            <h2 className="font-display font-black text-base sm:text-xl uppercase tracking-tight text-black truncate leading-tight">
+              {title}
+            </h2>
+            <p className="font-mono text-[10px] sm:text-xs font-bold text-zinc-500 uppercase tracking-wider truncate">
+              by Gesture Studio
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={enterFullscreen}
+          aria-label={`Play ${title} in Fullscreen`}
+          title="Fullscreen Mode"
+          className="px-3 py-2 sm:px-4 sm:py-2 bg-neo-yellow hover:bg-amber-300 text-black border-2 border-black font-mono font-black text-xs uppercase shadow-neo-xs active:translate-x-0.5 active:translate-y-0.5 transition-transform cursor-pointer flex items-center gap-2 shrink-0"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
+            className="w-4 h-4"
+            aria-hidden="true"
+          >
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+          </svg>
+          <span className="hidden sm:inline">FULLSCREEN</span>
+        </button>
+      </div>
+
+      {/* ── Fullscreen Exit (X) Floating Button ──────────────────────────── */}
+      {isFullscreen &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <button
+            type="button"
+            onClick={exitFullscreen}
+            aria-label="Exit Fullscreen"
+            title="Exit Fullscreen (Esc)"
+            className="fixed top-3 right-3 z-[10000] w-10 h-10 bg-neo-yellow hover:bg-red-500 hover:text-white text-black border-3 border-black shadow-neo font-mono font-black text-lg flex items-center justify-center cursor-pointer active:translate-x-0.5 active:translate-y-0.5 transition-colors"
+          >
+            ✕
+          </button>,
+          document.body
+        )}
       {/* ── Top Header Bar with Jump to Play & Quick Navigation ────────────── */}
       <div className="bg-white border-3 sm:border-4 border-black shadow-neo-lg p-5 sm:p-7 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 sm:border-b-3 border-black pb-4 mb-5">
