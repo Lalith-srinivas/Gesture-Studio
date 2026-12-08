@@ -71,7 +71,7 @@ function getPlayableBounds(canvasWidth) {
   };
 }
 
-function spawnFruit(canvasWidth, prng = null) {
+function spawnFruit(canvasWidth, canvasHeight, prng = null) {
   const rand = prng ? prng.random : Math.random;
   const randBetween = (a, b) => a + rand() * (b - a);
 
@@ -86,12 +86,15 @@ function spawnFruit(canvasWidth, prng = null) {
   const centerBias = (centerX - spawnX) * 0.005;
   const vx = centerBias + randBetween(-0.5, 0.5);
 
+  const safeHeight = Math.max(400, canvasHeight || window.innerHeight);
+  const heightScale = Math.sqrt(safeHeight / 760);
+
   return {
     id: 'f_' + Math.floor(rand() * 10000000),
     x: spawnX,
-    y: window.innerHeight + r + 10,
+    y: safeHeight + r + 10,
     vx,
-    vy: randBetween(-13.5, -10.5),
+    vy: randBetween(-13.5, -10.5) * heightScale,
     ...type,
     sliced: false,
     missed: false,
@@ -698,7 +701,13 @@ export default function FruitNinja() {
         const rand = prngRef.current ? prngRef.current.random : Math.random;
         const count = rand() < 0.3 ? 2 : 1;
         for (let i = 0; i < count; i++)
-          s.fruits.push(spawnFruit(canvas?.width || window.innerWidth, prngRef.current));
+          s.fruits.push(
+            spawnFruit(
+              canvas?.width || window.innerWidth,
+              canvas?.height || window.innerHeight,
+              prngRef.current
+            )
+          );
       }
     }, SPAWN_INTERVAL);
 
