@@ -173,7 +173,7 @@ body.gs-game-fullscreen [data-game-arena="true"] {
   margin: 0 !important;
   border-width: 0 !important;
   border-radius: 0 !important;
-  z-index: 45 !important;
+  z-index: 9990 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -183,4 +183,10 @@ body.gs-game-fullscreen [data-game-arena="true"] {
 body.gs-game-fullscreen [data-game-arena="true"] > canvas {
   max-height: 100vh !important;
   max-width: 100vw !important;
+}
+
+body.gs-game-fullscreen [data-game-arena="true"] > canvas.w-full {
+  width: auto !important;
+  height: 100vh !important;
+  object-fit: contain !important;
 }
