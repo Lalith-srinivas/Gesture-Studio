@@ -30,7 +30,7 @@ export default function AdSlot({
         window.location.hostname === '127.0.0.1' ||
         window.location.hostname.endsWith('.local'));
 
-    if (isDev || isLocalhost) return;
+    if (isDev || isLocalhost || !adUnitId) return;
     if (isPushed.current) return;
 
     try {
@@ -63,7 +63,7 @@ export default function AdSlot({
     }
   }, [placement, isDev]);
 
-  if (!isDev && collapseIfEmpty) {
+  if (!isDev && (collapseIfEmpty || !adUnitId)) {
     return null;
   }
 

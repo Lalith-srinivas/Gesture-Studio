@@ -46,22 +46,10 @@ export default function WelcomeModal() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
 
-  // Check if first-time visitor
+  // Do not auto-open a blocking login/onboarding modal on initial page load
+  // so visitors and search crawlers can access all content immediately.
   useEffect(() => {
-    if (authLoading) return;
-
-    const dismissed = localStorage.getItem('gesture_studio_welcome_dismissed') === 'true';
-    const isPermanent = currentUser && !currentUser.isAnonymous;
-
-    // Show popup if not dismissed and user is not an established permanent account
-    if (!dismissed && !isPermanent) {
-      setIsOpen(true);
-      // Prepopulate with an exciting random gamer tag with random digits to avoid collisions
-      const pick = generateRandomName();
-      setGuestUsername(pick);
-    } else {
-      setIsOpen(false);
-    }
+    setIsOpen(false);
   }, [authLoading, currentUser]);
 
   // Debounced real-time username availability check

@@ -73,43 +73,22 @@
   <!-- Community & Progression -->
   <url>
     <loc>https://www.gesturestudio.in/leaderboard</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.gesturestudio.in/achievements</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.gesturestudio.in/profile</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://www.gesturestudio.in/friends</loc>
-    <lastmod>2026-11-09</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Company & Contact -->
   <url>
     <loc>https://www.gesturestudio.in/about</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.gesturestudio.in/contact</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -117,14 +96,14 @@
   <!-- Legal -->
   <url>
     <loc>https://www.gesturestudio.in/privacy-policy</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://www.gesturestudio.in/terms</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

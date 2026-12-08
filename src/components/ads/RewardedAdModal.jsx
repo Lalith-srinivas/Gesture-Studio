@@ -38,7 +38,10 @@ export default function RewardedAdModal({
     return () => clearTimeout(timer);
   }, [adPlaying, countdown, onRewarded]);
 
-  if (!isOpen) return null;
+  // Do not render a simulated ad modal when no real H5 Ad SDK is integrated.
+  if (!isOpen || typeof window === 'undefined' || typeof window.adBreak !== 'function') {
+    return null;
+  }
 
   const handleStartAd = () => {
     setAdPlaying(true);

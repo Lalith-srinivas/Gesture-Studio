@@ -86,18 +86,21 @@ const ROUTES = [
   {
     path: '/achievements',
     canonical: 'https://www.gesturestudio.in/achievements',
+    noindex: true,
     title: 'Achievements - Unlock Medals & Trophies | Gesture Studio',
     description: 'Track your gaming achievements, badges, and milestones on Gesture Studio.',
   },
   {
     path: '/profile',
     canonical: 'https://www.gesturestudio.in/profile',
+    noindex: true,
     title: 'Player Profile | Gesture Studio',
     description: 'Manage your Gesture Studio player profile, custom avatars, level progression, and stats.',
   },
   {
     path: '/friends',
     canonical: 'https://www.gesturestudio.in/friends',
+    noindex: true,
     title: 'Friends & Social - Connect & Challenge | Gesture Studio',
     description: 'Connect with friends, send match invites, send coin gifts, and challenge rivals on Gesture Studio.',
   },
@@ -412,6 +415,17 @@ const ROUTE_CONTENTS = {
           Experience real-time bow drawing physics using hand gestures. Pinch to grasp the bowstring, pull backward to adjust tension, aim at moving circular targets and balloons, and release to fire arrows.
         </p>
       </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">Controls &amp; Scoring</h2>
+        <ul style="padding-left:20px;margin-bottom:14px;color:#3f3f46;">
+          <li><strong>Draw &amp; Aim:</strong> Pinch your thumb and index finger to grab the bowstring, drag backward to build power, and release to loose an arrow.</li>
+          <li><strong>Mouse Fallback:</strong> Click and drag anywhere on the canvas to pull the bowstring and release to shoot.</li>
+          <li><strong>Scoring:</strong> Bullseye center hits grant maximum points; consecutive hits build accuracy streaks across moving targets and wind conditions.</li>
+        </ul>
+        <p style="font-size:14px;color:#71717a;margin:0;">
+          Explore more games: <a href="/bird-hunter" style="color:#000;font-weight:700;">Bird Hunter</a>, <a href="/stickman-showdown" style="color:#000;font-weight:700;">Stickman Showdown</a>, or <a href="/about" style="color:#000;font-weight:700;">About Us</a>.
+        </p>
+      </article>
     </main>
   `,
   '/bird-hunter': `
@@ -434,6 +448,17 @@ const ROUTE_CONTENTS = {
           Pinch to pull back your virtual slingshot rubber band, lead moving bird targets across open skies, and release to score combo trick shots.
         </p>
       </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">Controls &amp; Mechanics</h2>
+        <ul style="padding-left:20px;margin-bottom:14px;color:#3f3f46;">
+          <li><strong>Slingshot Pull:</strong> Pinch your thumb and index finger over the slingshot pouch, pull back to set angle and velocity, and open your fingers to launch.</li>
+          <li><strong>Mouse Fallback:</strong> Click and drag from the slingshot anchor to aim along the trajectory preview and release to fire.</li>
+          <li><strong>Combo Shots:</strong> Lead fast-moving birds across the sky and chain consecutive hits for score multipliers.</li>
+        </ul>
+        <p style="font-size:14px;color:#71717a;margin:0;">
+          Explore more games: <a href="/archery" style="color:#000;font-weight:700;">Archery Challenge</a>, <a href="/fruit-ninja" style="color:#000;font-weight:700;">Fruit Slash</a>, or <a href="/about" style="color:#000;font-weight:700;">About Us</a>.
+        </p>
+      </article>
     </main>
   `,
   '/stickman-showdown': `
@@ -456,6 +481,17 @@ const ROUTE_CONTENTS = {
           Battle friends or online rivals in real-time 2-player aerial archery duels across floating sky islands using motion gestures.
         </p>
       </div>
+      <article style="background:#FFF;border:3px solid #000;padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 #000;">
+        <h2 style="font-size:20px;font-weight:900;text-transform:uppercase;margin:0 0 10px 0;">Dual-Hand &amp; Keyboard Controls</h2>
+        <ul style="padding-left:20px;margin-bottom:14px;color:#3f3f46;">
+          <li><strong>Dual-Hand Gesture Mode:</strong> Use your left hand to move and jump across sky islands, and your right hand to draw and loose arrows.</li>
+          <li><strong>Keyboard &amp; Mouse Fallback:</strong> Move with A/D, jump with W or Space, switch weapons with 1–5, and aim/shoot with your mouse.</li>
+          <li><strong>1v1 Online Duels:</strong> Challenge friends via room codes or quick-match lobbies synchronized over WebSockets.</li>
+        </ul>
+        <p style="font-size:14px;color:#71717a;margin:0;">
+          Explore more games: <a href="/fruit-ninja" style="color:#000;font-weight:700;">Fruit Slash</a>, <a href="/space-shooter" style="color:#000;font-weight:700;">Space Shooter</a>, or <a href="/about" style="color:#000;font-weight:700;">About Us</a>.
+        </p>
+      </article>
     </main>
   `,
   '/gesture-academy': `
@@ -499,6 +535,24 @@ const ROUTE_CONTENTS = {
           View high scores and global player rankings across all games. Score points in Fruit Slash, Crazy Road, Space Shooter, and Archery Challenge to climb the tiers!
         </p>
       </div>
+    </main>
+  `,
+  '/achievements': `
+    <main style="max-width:720px;margin:48px auto;padding:24px;font-family:sans-serif;text-align:center;">
+      <h1 style="font-size:28px;font-weight:900;text-transform:uppercase;">Gesture Studio Achievements</h1>
+      <p style="color:#52525b;">Player milestone badges and unlockable achievements. <a href="/">Return to Gesture Studio Home</a>.</p>
+    </main>
+  `,
+  '/profile': `
+    <main style="max-width:720px;margin:48px auto;padding:24px;font-family:sans-serif;text-align:center;">
+      <h1 style="font-size:28px;font-weight:900;text-transform:uppercase;">Player Profile</h1>
+      <p style="color:#52525b;">Manage your Gesture Studio player stats and preferences. <a href="/">Return to Gesture Studio Home</a>.</p>
+    </main>
+  `,
+  '/friends': `
+    <main style="max-width:720px;margin:48px auto;padding:24px;font-family:sans-serif;text-align:center;">
+      <h1 style="font-size:28px;font-weight:900;text-transform:uppercase;">Friends &amp; Social</h1>
+      <p style="color:#52525b;">Connect with friends for 1v1 multiplayer matches. <a href="/">Return to Gesture Studio Home</a>.</p>
     </main>
   `
 };
@@ -567,6 +621,14 @@ function generateRoutePagesPlugin() {
           routeHtml = routeHtml.replace(
             /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
             `<meta name="twitter:description" content="${route.description}" />`
+          );
+        }
+
+        // Mark personal utility pages as noindex
+        if (route.noindex) {
+          routeHtml = routeHtml.replace(
+            /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+            '<meta name="robots" content="noindex, follow" />'
           );
         }
 
